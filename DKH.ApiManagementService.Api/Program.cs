@@ -1,8 +1,10 @@
+using DKH.ApiManagementService.Api.Auth;
 using DKH.ApiManagementService.Api.Grpc.Services;
 using DKH.ApiManagementService.Application;
 using DKH.ApiManagementService.Infrastructure;
 using DKH.ApiManagementService.Infrastructure.Persistence;
 using DKH.Platform;
+using DKH.Platform.ApiKeyAuth;
 using DKH.Platform.Configuration;
 using DKH.Platform.Domain.Events;
 using DKH.Platform.EntityFrameworkCore.PostgreSQL;
@@ -21,6 +23,7 @@ await Platform
         builder.ConfigurePlatformStandardConfiguration();
         builder.Services.AddApiManagementInfrastructure(builder.Configuration);
         builder.Services.AddApplication(builder.Configuration);
+        builder.Services.AddApiKeyAuthentication();
     })
     .AddPlatformMessagingWithMediatR(typeof(ConfigureServices).Assembly)
     .AddPlatformMediatRBehaviors()
@@ -29,6 +32,7 @@ await Platform
     .AddPlatformPostgreSql<AppDbContext>(options => options.ConnectionStringKey = "Default")
     .AddPlatformRepositories<AppDbContext>()
     .AddPlatformDomainEvents()
+    .AddPlatformApiKeyAuth<ApiKeyValidator>()
     .AddGrpcCurrentUser()
     .AddPlatformGrpc(grpc =>
     {

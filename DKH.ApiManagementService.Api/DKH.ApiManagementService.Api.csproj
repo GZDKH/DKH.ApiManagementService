@@ -22,6 +22,7 @@
     <PackageReference Include="DKH.Platform.Messaging.MediatR"/>
     <PackageReference Include="DKH.Platform.EntityFrameworkCore"/>
     <PackageReference Include="DKH.Platform.Grpc"/>
+    <PackageReference Include="DKH.Platform.ApiKeyAuth"/>
     <PackageReference Include="DKH.Platform.Identity"/>
     <PackageReference Include="DKH.Platform.Telemetry" />
     <PackageReference Include="Grpc.AspNetCore"/>
