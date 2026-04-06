@@ -1,8 +1,7 @@
 using System.Security.Claims;
-using System.Security.Cryptography;
-using System.Text;
 using System.Text.Encodings.Web;
 using DKH.ApiManagementService.Application.Abstractions;
+using DKH.ApiManagementService.Domain.ValueObjects;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Options;
 
@@ -30,24 +29,17 @@ public sealed class ApiKeyAuthenticationHandler(
             return AuthenticateResult.NoResult();
         }
 
-        var rawKey = apiKeyHeader.ToString();
-        var keyHash = ComputeHash(rawKey);
-
-        var entity = await repository.GetByKeyHashAsync(keyHash, Context.RequestAborted);
+        var keyHash = ApiKeyHash.FromRawKey(apiKeyHeader.ToString());
+        var entity = await repository.GetByKeyHashAsync(keyHash.Value, Context.RequestAborted);
 
         if (entity is null)
         {
             return AuthenticateResult.Fail("API key not found.");
         }
 
-        if (entity.IsExpired())
-        {
-            return AuthenticateResult.Fail("API key is expired.");
-        }
-
         if (!entity.IsActive())
         {
-            return AuthenticateResult.Fail("API key is revoked.");
+            return AuthenticateResult.Fail(entity.IsExpired() ? "API key is expired." : "API key is revoked.");
         }
 
         entity.RecordUsage();
@@ -55,22 +47,16 @@ public sealed class ApiKeyAuthenticationHandler(
 
         var claims = new List<Claim>
         {
-            new("api_key_id", entity.Id.ToString()),
-            new("scope", entity.Scope.ToString().ToLowerInvariant()),
+            new(ApiKeyClaims.ApiKeyId, entity.Id.ToString()),
+            new(ApiKeyClaims.Scope, entity.Scope.ToString().ToLowerInvariant()),
         };
 
-        claims.AddRange(entity.Permissions.Select(p => new Claim("permission", p)));
+        claims.AddRange(entity.Permissions.Select(p => new Claim(ApiKeyClaims.Permission, p)));
 
         var identity = new ClaimsIdentity(claims, Scheme.Name);
         var principal = new ClaimsPrincipal(identity);
         var ticket = new AuthenticationTicket(principal, Scheme.Name);
 
         return AuthenticateResult.Success(ticket);
-    }
-
-    private static string ComputeHash(string input)
-    {
-        var hash = SHA256.HashData(Encoding.UTF8.GetBytes(input));
-        return Convert.ToHexStringLower(hash);
     }
 }

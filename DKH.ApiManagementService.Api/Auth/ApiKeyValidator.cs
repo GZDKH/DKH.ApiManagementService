@@ -24,17 +24,17 @@ public sealed class ApiKeyValidator(IMediator mediator) : IPlatformApiKeyValidat
 
         if (result.ApiKeyId.HasValue)
         {
-            claims.Add(new Claim("api_key_id", result.ApiKeyId.Value.ToString()));
+            claims.Add(new Claim(ApiKeyClaims.ApiKeyId, result.ApiKeyId.Value.ToString()));
         }
 
         if (result.Scope.HasValue)
         {
-            claims.Add(new Claim("scope", result.Scope.Value.ToString().ToLowerInvariant()));
+            claims.Add(new Claim(ApiKeyClaims.Scope, result.Scope.Value.ToString().ToLowerInvariant()));
         }
 
         if (result.Permissions is { Count: > 0 })
         {
-            claims.AddRange(result.Permissions.Select(p => new Claim("permission", p)));
+            claims.AddRange(result.Permissions.Select(p => new Claim(ApiKeyClaims.Permission, p)));
         }
 
         return new PlatformApiKeyValidationResult(
