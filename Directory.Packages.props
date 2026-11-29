@@ -46,16 +46,16 @@
     <PackageVersion Include="DKH.Platform.Grpc" Version="1.3.3" />
     <PackageVersion Include="DKH.Platform.Identity" Version="1.8.1" />
     <PackageVersion Include="DKH.Platform.Grpc.Common" Version="1.2.5" />
-    <PackageVersion Include="DKH.Platform.Domain" Version="1.13.3" />
+    <PackageVersion Include="DKH.Platform.Domain" Version="1.13.4" />
     <PackageVersion Include="DKH.Platform.Application" Version="1.1.0" />
-    <PackageVersion Include="DKH.Platform.Logging" Version="1.2.6" />
+    <PackageVersion Include="DKH.Platform.Logging" Version="1.2.7" />
     <PackageVersion Include="DKH.Platform.RestfulApi" Version="1.3.1" />
-    <PackageVersion Include="DKH.Platform.EntityFrameworkCore" Version="1.3.5" />
-    <PackageVersion Include="DKH.Platform.EntityFrameworkCore.PostgreSQL" Version="1.3.1" />
+    <PackageVersion Include="DKH.Platform.EntityFrameworkCore" Version="1.3.6" />
+    <PackageVersion Include="DKH.Platform.EntityFrameworkCore.PostgreSQL" Version="1.3.2" />
     <PackageVersion Include="DKH.Platform.EntityFrameworkCore.Repositories" Version="1.4.1" />
-    <PackageVersion Include="DKH.Platform.MediatR.Behaviors" Version="1.0.2" />
+    <PackageVersion Include="DKH.Platform.MediatR.Behaviors" Version="1.0.3" />
     <PackageVersion Include="DKH.Platform.Messaging" Version="1.9.3" />
-    <PackageVersion Include="DKH.Platform.Messaging.MediatR" Version="1.2.1" />
+    <PackageVersion Include="DKH.Platform.Messaging.MediatR" Version="1.2.2" />
     <PackageVersion Include="DKH.Platform.IntegrationTesting" Version="1.0.2" />
     <PackageVersion Include="DKH.Platform.Grpc.IntegrationTesting" Version="1.0.2" />
     <PackageVersion Include="DKH.Platform.MultiTenancy" Version="1.1.1" />
