@@ -15,7 +15,7 @@ public sealed class ReportedModuleComponentEntity : FullAuditedEntityWithKey<Gui
         ModuleId = string.Empty;
         Kind = string.Empty;
         Version = string.Empty;
-        Name = new Dictionary<string, string>(StringComparer.Ordinal);
+        Name = [with(StringComparer.Ordinal)];
         Provides = [];
         Requires = [];
     }
