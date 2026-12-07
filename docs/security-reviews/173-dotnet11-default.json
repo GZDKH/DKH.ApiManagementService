@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "6c186ac0abf1db6102681754a53d41aafbb0d68e",
+  "reviewed_blobs": {
+    ".docker-scripts/configure-nuget-restore.sh": "c98b47400f065aa707668e667f6302d087355898",
+    ".docker-scripts/configure-nuget-sources.sh": "95b13dd53d12a3bfa24a233decd1abf5db63a29f",
+    "DKH.ApiManagementService.Api/Dockerfile": "6c299216825fd5ddb5dd82b4199e908881be4c26",
+    "DKH.ApiManagementService.Domain/Authorization/ApiManagementAccessGrantEntity.cs": "240c9515bf3cea235eb2fc2be620af65d9b7f12b",
+    "docs/evidence/dotnet11-local-qualification.json": "a4bd77362703ff0fe7cf9a2759a6645d587df051"
+  },
+  "additional_reviewed_blobs": {
+    "DKH.ApiManagementService.Api/Auth/ApiKeyValidator.cs": "7ea07879cd48fcfb9281f357d8143d8c534e4f22",
+    "DKH.ApiManagementService.Domain/ValueObjects/ApiKeyHash.cs": "8f140a9782d1b847ba9ec4765aac7251f5a78a21",
+    "tests/DKH.ApiManagementService.Tests/Auth/ApiKeyValidatorTests.cs": "38d6b2977525f1ac9f0727b24ed0e38f463d1149",
+    "tests/DKH.ApiManagementService.Tests/ApiKeys/IssueTemporaryScopeTokenCommandHandlerTests.cs": "97bae5266615f29d4e6322e63bc2289fffe72bb2",
+    "tests/DKH.ApiManagementService.IntegrationTests/Integration/Grpc/ModuleControlPlaneGrpcServiceTests.cs": "c18c7a95c9ae5dbb06d4aa1905aa0bef79d6b4c7",
+    ".gitlab-ci.yml": "1cc0f9cf81193efd01a50a4044009713addcaa33",
+    "Directory.Build.props": "43bfa41188029165d6c8e62044d6c47717082a86",
+    "Directory.Build.targets": "b6331e15ee6b8583ce6ae603e4d3b21e4bc7cadb",
+    "Directory.Packages.props": "9e7c004da73e1d81e597ff43e01d8ce59accdb1d",
+    "project.props": "31765ef17e68f450bee435cdc5c3235bafff8bd6",
+    "global.json": "1ab7a3c415aabd88d676657c9d092a938f7b87d4",
+    ".config/dotnet-tools.json": "dd4b789f817621d10183b63b61db3908d0cc7073",
+    "DKH.ApiManagementService.Api/Grpc/Services/ModuleCatalogGrpcService.cs": "9bc090164c227e06553a18233fbe963fe3ae35d4",
+    "DKH.ApiManagementService.Domain/Entities/ReportedModuleComponentEntity.cs": "a05c743da17655523f9aa19d6c1b824329cebf2c",
+    "tests/DKH.ApiManagementService.IntegrationTests/DKH.ApiManagementService.IntegrationTests.csproj": "a27442f974b07aba2859b13c67d7c58b9b6aa0bb"
+  },
+  "checks": [
+    {
+      "name": "Temporary private package credentials",
+      "result": "passed",
+      "evidence": "docs/evidence/dotnet11-local-qualification.json; exact Infrastructure c67b18 helpers reused, 54 cleanup/failure/rotation scenarios passed, both service restore layers mount secrets and remove the temporary authenticated config in the same layer."
+    },
+    {
+      "name": "Authentication and authorization behavior",
+      "result": "passed",
+      "evidence": "docs/evidence/dotnet11-local-qualification.json; complete unit and integration suites cover missing/revoked/expired keys, active claims, scopes, hash validation, temporary token issuance and admin-only module mutations. Validator/hash/runtime-config/protobuf files are unchanged. Resource allowlist keeps exactly api_key/ai_provider with StringComparer.Ordinal."
+    },
+    {
+      "name": "Runtime and provider compatibility",
+      "result": "passed",
+      "evidence": "docs/evidence/dotnet11-local-qualification.json; strict Release/format/model checks passed; net10 contracts retained; EF10 provider graph preserved; no new production secrets/configuration, no live key mutation or production database access."
+    }
+  ]
+}

@@ -5,11 +5,12 @@ namespace DKH.ApiManagementService.Domain.Authorization;
 
 public sealed class ApiManagementAccessGrantEntity : ResourceAccessGrantEntity<Guid>
 {
-    private static readonly HashSet<string> AllowedResourceTypes = new(StringComparer.Ordinal)
-    {
+    private static readonly HashSet<string> AllowedResourceTypes =
+    [
+        with(StringComparer.Ordinal),
         "api_key",
         "ai_provider",
-    };
+    ];
 
     private ApiManagementAccessGrantEntity() { }
 

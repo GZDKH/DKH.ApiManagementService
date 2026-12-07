@@ -2,7 +2,7 @@
 
 ## Overview
 
-DKH.ApiManagementService is a .NET 10 microservice responsible for API key lifecycle management, permission enforcement, and usage tracking across the DKH ecosystem.
+DKH.ApiManagementService is a .NET 11 microservice responsible for API key lifecycle management, permission enforcement, and usage tracking across the DKH ecosystem.
 
 ## Architecture style
 

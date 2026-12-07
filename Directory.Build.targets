@@ -1,0 +1,7 @@
+<Project>
+  <!-- Preserve the supported compiler/analyzer baseline for legacy package consumers. -->
+  <PropertyGroup Condition="'$(MSBuildProjectName)' == 'DKH.ApiManagementService.Contracts' and '$(TargetFramework)' == 'net10.0'">
+    <LangVersion>14.0</LangVersion>
+    <AnalysisLevel>10.0-recommended</AnalysisLevel>
+  </PropertyGroup>
+</Project>

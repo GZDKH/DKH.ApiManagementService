@@ -2,7 +2,5 @@
   <ItemGroup>
     <PackageReference Include="DKH.Platform.Authorization.ResourceAccess.Domain"/>
     <PackageReference Include="DKH.Platform.Domain"/>
-    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions"/>
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions"/>
   </ItemGroup>
 </Project>

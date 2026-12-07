@@ -9,6 +9,9 @@
 | [gRPC API](grpc-api.md) | gRPC service methods and contracts |
 | [OpenAPI portal](openapi-portal.md) | Developer portal routes, OpenAPI document, and hosting expectations |
 | [Database](database.md) | Database schema and migrations |
+| [Toolchain](../README.md#toolchain) | Exact SDK, supported contract targets and EF tooling |
+| [Runtime upgrade evidence](evidence/dotnet11-local-qualification.json) | Local toolchain, tests, contract assets and isolated migration evidence |
+| [Runtime upgrade security review](security-reviews/173-dotnet11-default.json) | Focused security review and exact source blobs |
 
 ## Russian documentation / Документация на русском
 
