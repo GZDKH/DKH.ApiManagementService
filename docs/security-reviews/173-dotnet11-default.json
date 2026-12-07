@@ -9,7 +9,7 @@
     ".docker-scripts/configure-nuget-sources.sh": "95b13dd53d12a3bfa24a233decd1abf5db63a29f",
     "DKH.ApiManagementService.Api/Dockerfile": "6c299216825fd5ddb5dd82b4199e908881be4c26",
     "DKH.ApiManagementService.Domain/Authorization/ApiManagementAccessGrantEntity.cs": "240c9515bf3cea235eb2fc2be620af65d9b7f12b",
-    "docs/evidence/dotnet11-local-qualification.json": "b0fc0c221263033f605fdbd345be9654dfb748da",
+    "docs/evidence/dotnet11-local-qualification.json": "c13fa52d9755299f4b330ef06e9af055920c1067",
     "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs": "fe69805df75d10f543b13b21567f2ccfe67f175a"
   },
   "additional_reviewed_blobs": {
@@ -18,17 +18,18 @@
     "tests/DKH.ApiManagementService.Tests/Auth/ApiKeyValidatorTests.cs": "38d6b2977525f1ac9f0727b24ed0e38f463d1149",
     "tests/DKH.ApiManagementService.Tests/ApiKeys/IssueTemporaryScopeTokenCommandHandlerTests.cs": "97bae5266615f29d4e6322e63bc2289fffe72bb2",
     "tests/DKH.ApiManagementService.IntegrationTests/Integration/Grpc/ModuleControlPlaneGrpcServiceTests.cs": "c18c7a95c9ae5dbb06d4aa1905aa0bef79d6b4c7",
-    ".gitlab-ci.yml": "1cc0f9cf81193efd01a50a4044009713addcaa33",
+    ".gitlab-ci.yml": "78ea29e327620b87d38c9d1336c3d0ef8f55f48b",
     "Directory.Build.props": "43bfa41188029165d6c8e62044d6c47717082a86",
     "Directory.Build.targets": "b6331e15ee6b8583ce6ae603e4d3b21e4bc7cadb",
-    "Directory.Packages.props": "9e7c004da73e1d81e597ff43e01d8ce59accdb1d",
+    "Directory.Packages.props": "c642402155529eb7baf7505287ec9036dfc9e8c9",
     "project.props": "31765ef17e68f450bee435cdc5c3235bafff8bd6",
     "global.json": "1ab7a3c415aabd88d676657c9d092a938f7b87d4",
     ".config/dotnet-tools.json": "dd4b789f817621d10183b63b61db3908d0cc7073",
     "DKH.ApiManagementService.Api/Grpc/Services/ModuleCatalogGrpcService.cs": "9bc090164c227e06553a18233fbe963fe3ae35d4",
     "DKH.ApiManagementService.Domain/Entities/ReportedModuleComponentEntity.cs": "a05c743da17655523f9aa19d6c1b824329cebf2c",
     "tests/DKH.ApiManagementService.IntegrationTests/DKH.ApiManagementService.IntegrationTests.csproj": "a27442f974b07aba2859b13c67d7c58b9b6aa0bb",
-    "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs": "fe69805df75d10f543b13b21567f2ccfe67f175a"
+    "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs": "fe69805df75d10f543b13b21567f2ccfe67f175a",
+    "DKH.ApiManagementService.Api/DKH.ApiManagementService.Api.csproj": "9d9e49f6479c5bf6daa9705a43be6c0e283f365c"
   },
   "checks": [
     {
@@ -50,6 +51,16 @@
       "name": "Actual schema generation and container evidence",
       "result": "passed",
       "evidence": "docs/evidence/dotnet11-local-qualification.json; test requests only document metadata through the actual controller assembly without calling privileged handlers or exposing key values. Existing webhook/status annotations remain unchanged. Exact source image runs as uid1654 and has no credential config; isolated inspection does not claim live application health."
+    },
+    {
+      "name": "Published Http2 dependency alignment",
+      "result": "passed",
+      "evidence": "docs/evidence/dotnet11-local-qualification.json; immutable CI-published archive SHA256 verified, exact compatible net11 graph restored, unchanged actual named document fixture1/1 passed. No runtime handler, payload, auth, authorization, secret, endpoint or production configuration change. Full current-graph qualification remains pending."
+    },
+    {
+      "name": "Merged shared EF tool restoration",
+      "result": "passed",
+      "evidence": "docs/evidence/dotnet11-local-qualification.json; both Infrastructure includes pin merged64d8 after all29 producer MR jobs passed, including native restoration in pinned SDK11. Exact EF10.0.15 selection and local manifest policy remain unchanged. No permission, credential, deployment-variable or application-path change; consumer full qualification and main acceptance remain pending."
     }
   ]
 }

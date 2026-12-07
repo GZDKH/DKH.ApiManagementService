@@ -146,7 +146,7 @@
     "result": "passed",
     "log": "/tmp/net11-p0-01a245f8/apimanagement-ci-lint-result.json"
   },
-  "provider_compatibility": "Installed Platform PostgreSQL1.6.0 net11 asset retains EF10.0.15/Npgsql10.0.4; local and CI EF CLI10.0.15. Platform versions unchanged.",
+  "provider_compatibility": "Platform PostgreSQL1.6.0 preserves EF10.0.15/Npgsql10.0.4 and EF CLI10.0.15. Prior checks below used Http1.9.0; current Http2 graph alignment is recorded separately and still requires qualification.",
   "isolated_migration": {
     "canonical_engine": "/home/nuc/.cache/gzdkh-codex/agentrules-fresh/725b1cf9b2b8/f8712ed98443/scripts/push-gate.py",
     "canonical_revision": "f8712ed984432770aa45bc4dd52b4721eeea9f19",
@@ -353,5 +353,87 @@
     "credential_config_absent": true,
     "application_started": false,
     "scope": "Exact production source90594c4; subsequent schema test and documentation only. Network-none/read-only runtime inspection, not application health proof."
+  },
+  "http2_alignment": {
+    "package": "DKH.Platform.Http2.0.0",
+    "registry_id": 31794,
+    "registry_file_id": 62533,
+    "archive_sha256": "3358364b8547079066c571d109fc43de2228d154358c943cb5a54e0793bb3e68",
+    "repository_commit": "d9c42f7d295db3543d29b83ae371f8aa9c2b2877",
+    "release": "release-1980",
+    "publisher_job": 236260,
+    "expected_net11_graph": {
+      "DKH.Platform.Http": "2.0.0",
+      "Microsoft.AspNetCore.OpenApi": "11.0.0",
+      "Microsoft.OpenApi": "3.11.1"
+    },
+    "consumer_restore": "passed",
+    "unchanged_named_document_test": {
+      "result": "passed",
+      "tests": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "unit": "apimanagement-http2-focused-202.service",
+      "unit_exit": 0,
+      "trx_path": "/tmp/net11-p0-01a245f8/apimanagement-http2-results/http2-schema.trx",
+      "trx_sha256": "8d712cbbdf49a9a7d2c73050105d0545c31bd562d91b8aa47c99d16599f0a9ad",
+      "tested_source_sha256": {
+        "Directory.Packages.props": "b7f9ddc20f0dc4c06f08f2e445f26ff7f47efad8886d47d6d0e3bd5d74d1bfac",
+        "DKH.ApiManagementService.Api/DKH.ApiManagementService.Api.csproj": "8c82682656958772a7041fccb231fe3e981ad2ea19ff63a2b3ba2dc5bd0a0f3d",
+        "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs": "b4a7bce02649157f8b56255ccffbcb7845610e5f55717bef679363a7a66257dd"
+      },
+      "resolved_api_and_test_graph": {
+        "DKH.Platform.Http": "2.0.0",
+        "Microsoft.AspNetCore.OpenApi": "11.0.0",
+        "Microsoft.OpenApi": "3.11.1",
+        "Microsoft.EntityFrameworkCore": "10.0.15",
+        "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.4"
+      },
+      "fixture_unchanged": true,
+      "scope": "Strict test-project restore and Release build plus the genuine named document fixture; no full-suite/current-graph Docker/canonical qualification claim."
+    },
+    "qualification_scope": "This focused check proves the current Http2 document. Prior complete suite/Docker records below remain tied to their prior package graph; fresh full qualification is still required."
+  },
+  "shared_ci_alignment": {
+    "previous_ref": "1ed18ee80bb8cadf0c270e92b31b14c4d563379e",
+    "merged_ref": "64d8cbac7b12a77e4c184ee946b4c3b6ed388bc5",
+    "source_sha": "a35371bdc1f415bce3537225e512714cce3ab338",
+    "producer_mr": "https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/merge_requests/1003",
+    "producer_local_qualification": "PASS67 steps, including real PostgreSQL18 backup/restore and owned cleanup",
+    "producer_mr_pipeline": {
+      "id": 59068,
+      "state": "success",
+      "required_jobs_passed": 29,
+      "sdk11_native_ef_job": 236564,
+      "native_cases": [
+        "local-shadow-restored",
+        "local-version-mismatch",
+        "malformed-manifest",
+        "unavailable-local-version"
+      ]
+    },
+    "producer_main_pipeline": {
+      "id": 59072,
+      "state_at_source_preparation": "running",
+      "acceptance": "pending"
+    },
+    "consumer_ci_sha256": "de82461c079cd04ff1931fc9fdd166089d25528970984fbb29e5dfa069b2a1a2",
+    "static_checks": {
+      "all_infrastructure_includes_immutable": true,
+      "both_infrastructure_includes_same_merged_sha": true,
+      "sdk11_profile_and_ef10015_selection_unchanged": true
+    },
+    "scope": "Only immutable shared CI selection changes; local EF manifest, model checks, application behavior and packages are unchanged by this pin. Historical tested-input hashes above retain their original meaning. Full current Http2 graph qualification, current CI and runtime acceptance remain pending.",
+    "consumer_ci_lint": {
+      "result": "passed",
+      "errors": [],
+      "warnings": [],
+      "evidence": "/tmp/net11-p0-01a245f8/apimanagement-ci64d8-lint-result.json",
+      "sha256": "0cbb9fb64d2f877a95c1b2603375c019f87cc8a015d3c539295ff760a49b3e3d",
+      "scope": "GitLab CI lint of current .gitlab-ci.yml with immutable merged includes; no pipeline execution claim"
+    }
   }
 }

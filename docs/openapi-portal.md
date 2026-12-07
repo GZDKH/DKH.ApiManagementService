@@ -51,3 +51,8 @@ accepted in the request but never stored; persistence keeps only a SHA-256 hash
 and display prefix. Delivery workers can later use the subscription telemetry
 fields (`LastDeliveryAt`, `LastDeliverySucceeded`, `LastDeliveryStatusCode`,
 `LastDeliveryError`, `FailureCount`) for subscriber observability.
+
+The net11 application directly selects CI-published `DKH.Platform.Http` 2.0.0,
+which uses `Microsoft.AspNetCore.OpenApi` 11.0.0 and `Microsoft.OpenApi` 3.11.1.
+The direct model dependency stays exactly pinned. The portal routes and response
+metadata are unchanged; the actual named document test verifies generation.
