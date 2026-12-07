@@ -8,6 +8,14 @@ API Management service for the DKH ecosystem. Manages API keys, permissions, usa
 - [Architecture Docs (RU)](https://github.com/GZDKH/DKH.Architecture/blob/main/ru/services/backend/api-management-index.md)
 - [Local Docs](./docs/README.md)
 
+## Toolchain
+
+Use exact stable SDK **11.0.100**; application and tests target **net11.0 / C# 15**.
+SDK roll-forward and prereleases are disabled. Public contracts retain net10.0/C#14
+assets alongside net11.0/C#15 for existing consumers. Platform owns the compatible
+EF Core10.0.15/Npgsql10.0.4 provider graph; restore the exact EF tool with
+`dotnet tool restore`. Normal CI and Docker use pinned .NET11 images.
+
 ## Quick Start
 
 ```bash

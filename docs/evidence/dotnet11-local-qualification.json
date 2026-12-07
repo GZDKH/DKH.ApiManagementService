@@ -1,0 +1,439 @@
+{
+  "base_sha": "6c186ac0abf1db6102681754a53d41aafbb0d68e",
+  "tested_inputs_sha256": {
+    ".config/dotnet-tools.json": "934d36e2c81740367f2198422584090d7aa7b4e2bdd39684b02204a9adeed7a8",
+    ".docker-scripts/configure-nuget-restore.sh": "a92bc9fe96c85ac6fd42d6b425bbb9d12b21e4a2680532c957cd0987116e8800",
+    ".docker-scripts/configure-nuget-sources.sh": "abfbdc12fafe83c0aa74fa8135dbc5ed50e3c59f71b516297876e1d7adedfef4",
+    ".gitlab-ci.yml": "d365879e26f5c44c646ef41ea794444c2bdea144324ef1eea4612e30bf616471",
+    "DKH.ApiManagementService.Api/Dockerfile": "49a854f71fbe1eacc91e9548061873bbbca00ac01613fa0d952ff27a04d4cf58",
+    "DKH.ApiManagementService.Api/Grpc/Services/ModuleCatalogGrpcService.cs": "522c3baf2e6b7a9bae7ce2a9f77e23bea2eea5c75a107098132d939a2bc2f5f8",
+    "DKH.ApiManagementService.Application/DKH.ApiManagementService.Application.csproj": "98ea4ffdef3ba8eec20817ab199d5e80111df552a41f9dcb1d94d38fc79fedb6",
+    "DKH.ApiManagementService.Domain/Authorization/ApiManagementAccessGrantEntity.cs": "8e0ac6cdbf2ced6d7e2ae7db23f13b289f1d834f7ecf37ce762f589f428ed315",
+    "DKH.ApiManagementService.Domain/DKH.ApiManagementService.Domain.csproj": "30620c5bbef5bd1ea979c29f397244db346d76febf7a9c6d67d33cae31d34976",
+    "DKH.ApiManagementService.Domain/Entities/ReportedModuleComponentEntity.cs": "ca8fc53838d79fa5d76758f9b12a062fcc152c054dd433b85ab45c7027eba180",
+    "DKH.ApiManagementService.Infrastructure/DKH.ApiManagementService.Infrastructure.csproj": "e9f91f38286e3afaa844ada06441dd33122fc8d3612ff641186aa5f08f8ecbc7",
+    "Directory.Build.props": "b0491f8dab2fc00e81d4302fa4790e31fcfca63c736a2b2a5df4db2c47f8a838",
+    "Directory.Build.targets": "cf14f0e6c275de0f9a97133cca5101fc0ae4a92b54384bb42c4171e48e6a1db1",
+    "Directory.Packages.props": "4ac7bbb8bd058ce69ab808563d3671ed81486d830bac1e3e3cb8af9bea8730fa",
+    "global.json": "bfaf40d1a86baeea39cde6300a5aaa9c55917256d4fade475ac7ffa3bd58bb58",
+    "project.props": "85566eb08f040bf52cce83a355fe7c37b4c5c59eb2bc2aa901a41f26125fbd25",
+    "tests/DKH.ApiManagementService.IntegrationTests/DKH.ApiManagementService.IntegrationTests.csproj": "58b954f8cf825f65ccf02ec3d69448a20f70c93829410b8cb4a4d70550e34347",
+    "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs": "b4a7bce02649157f8b56255ccffbcb7845610e5f55717bef679363a7a66257dd"
+  },
+  "properties": {
+    "api": {
+      "TargetFramework": "net11.0",
+      "LangVersion": "15.0",
+      "AnalysisLevel": "11.0-recommended",
+      "NETCoreSdkVersion": "11.0.100"
+    },
+    "application": {
+      "TargetFramework": "net11.0",
+      "LangVersion": "15.0",
+      "AnalysisLevel": "11.0-recommended",
+      "NETCoreSdkVersion": "11.0.100"
+    },
+    "domain": {
+      "TargetFramework": "net11.0",
+      "LangVersion": "15.0",
+      "AnalysisLevel": "11.0-recommended",
+      "NETCoreSdkVersion": "11.0.100"
+    },
+    "infrastructure": {
+      "TargetFramework": "net11.0",
+      "LangVersion": "15.0",
+      "AnalysisLevel": "11.0-recommended",
+      "NETCoreSdkVersion": "11.0.100"
+    },
+    "contracts-net10": {
+      "TargetFramework": "net10.0",
+      "LangVersion": "14.0",
+      "AnalysisLevel": "10.0-recommended",
+      "NETCoreSdkVersion": "11.0.100"
+    },
+    "contracts-net11": {
+      "TargetFramework": "net11.0",
+      "LangVersion": "15.0",
+      "AnalysisLevel": "11.0-recommended",
+      "NETCoreSdkVersion": "11.0.100"
+    },
+    "tests": {
+      "TargetFramework": "net11.0",
+      "LangVersion": "15.0",
+      "AnalysisLevel": "11.0-recommended",
+      "NETCoreSdkVersion": "11.0.100"
+    },
+    "integration": {
+      "TargetFramework": "net11.0",
+      "LangVersion": "15.0",
+      "AnalysisLevel": "11.0-recommended",
+      "NETCoreSdkVersion": "11.0.100"
+    }
+  },
+  "build": {
+    "result": "passed",
+    "warnings": 0,
+    "errors": 0,
+    "log": "/tmp/net11-p0-01a245f8/apimanagement-build-r2.log"
+  },
+  "format": {
+    "result": "passed",
+    "log": "/tmp/net11-p0-01a245f8/apimanagement-format-verify.log"
+  },
+  "tests": [
+    {
+      "file": "/tmp/net11-p0-01a245f8/apimanagement-tests/_itpr0-nuc_2026-12-07_04_18_12_net11.0.trx",
+      "counters": {
+        "total": "37",
+        "executed": "37",
+        "passed": "37",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    },
+    {
+      "file": "/tmp/net11-p0-01a245f8/apimanagement-tests/_itpr0-nuc_2026-12-07_04_18_13_net11.0.trx",
+      "counters": {
+        "total": "21",
+        "executed": "21",
+        "passed": "21",
+        "failed": "0",
+        "error": "0",
+        "timeout": "0",
+        "aborted": "0",
+        "inconclusive": "0",
+        "passedButRunAborted": "0",
+        "notRunnable": "0",
+        "notExecuted": "0",
+        "disconnected": "0",
+        "warning": "0",
+        "completed": "0",
+        "inProgress": "0",
+        "pending": "0"
+      }
+    }
+  ],
+  "model_check": {
+    "result": "passed",
+    "log": "/tmp/net11-p0-01a245f8/apimanagement-model-check-r2.log"
+  },
+  "contracts_pack": {
+    "path": "/tmp/net11-p0-01a245f8/apimanagement-contracts-pack/DKH.ApiManagementService.Contracts.1.0.0.nupkg",
+    "assets": [
+      "lib/net10.0/DKH.ApiManagementService.Contracts.dll",
+      "lib/net11.0/DKH.ApiManagementService.Contracts.dll"
+    ],
+    "published": false
+  },
+  "helper_regression": {
+    "tests": 2,
+    "scenarios": 54,
+    "result": "passed",
+    "log": "/tmp/net11-p0-01a245f8/apimanagement-restore-helper-tests.log"
+  },
+  "ci_lint": {
+    "result": "passed",
+    "log": "/tmp/net11-p0-01a245f8/apimanagement-ci-lint-result.json"
+  },
+  "provider_compatibility": "Platform PostgreSQL1.6.0 preserves EF10.0.15/Npgsql10.0.4 and EF CLI10.0.15. Prior checks below used Http1.9.0; current Http2 graph alignment is recorded separately and still requires qualification.",
+  "isolated_migration": {
+    "canonical_engine": "/home/nuc/.cache/gzdkh-codex/agentrules-fresh/725b1cf9b2b8/f8712ed98443/scripts/push-gate.py",
+    "canonical_revision": "f8712ed984432770aa45bc4dd52b4721eeea9f19",
+    "scope": "focused migration proof only; not full qualification",
+    "base_commit": "6c186ac0abf1db6102681754a53d41aafbb0d68e",
+    "tested_staged_tree": "09313807e749aca0b285e46c897450fa841b3ebb",
+    "base_sha": "6c186ac0abf1db6102681754a53d41aafbb0d68e",
+    "result": "passed",
+    "steps": [
+      {
+        "name": "docker-available",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/000-docker-available.log",
+        "started_at": "2026-12-07T12:30:57.377967+00:00",
+        "exit": 0
+      },
+      {
+        "name": "postgres-volume-baseline",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/001-postgres-volume-baseline.log",
+        "started_at": "2026-12-07T12:30:58.487349+00:00",
+        "exit": 0
+      },
+      {
+        "name": "allocate-real-postgresql",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/002-allocate-real-postgresql.log",
+        "started_at": "2026-12-07T12:30:58.800100+00:00",
+        "exit": 0
+      },
+      {
+        "name": "postgres-owned-mounts",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/003-postgres-owned-mounts.log",
+        "started_at": "2026-12-07T12:30:59.678852+00:00",
+        "exit": 0
+      },
+      {
+        "name": "postgres-server-identity",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/004-postgres-server-identity.log",
+        "started_at": "2026-12-07T12:31:03.487417+00:00",
+        "exit": 0
+      },
+      {
+        "name": "postgres-loopback-port",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/005-postgres-loopback-port.log",
+        "started_at": "2026-12-07T12:31:03.663097+00:00",
+        "exit": 0
+      },
+      {
+        "name": "dbcontext-discovery",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/006-dbcontext-discovery.log",
+        "started_at": "2026-12-07T12:31:03.790474+00:00",
+        "exit": 0
+      },
+      {
+        "name": "migration-chain-DKH.ApiManagementService.Infrastructure.Persistence.AppDbContext",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/007-migration-chain-DKH_ApiManagementService_Infrastructure_Persistence_AppDbContext.log",
+        "started_at": "2026-12-07T12:31:11.093853+00:00",
+        "exit": 0
+      },
+      {
+        "name": "pending-model-DKH.ApiManagementService.Infrastructure.Persistence.AppDbContext",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/008-pending-model-DKH_ApiManagementService_Infrastructure_Persistence_AppDbContext.log",
+        "started_at": "2026-12-07T12:31:20.143457+00:00",
+        "exit": 0
+      },
+      {
+        "name": "allocate-context-database",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/009-allocate-context-database.log",
+        "started_at": "2026-12-07T12:31:42.157260+00:00",
+        "exit": 0
+      },
+      {
+        "name": "restore-platform-schema-helper",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/010-restore-platform-schema-helper.log",
+        "started_at": "2026-12-07T12:31:42.905854+00:00",
+        "exit": 0
+      },
+      {
+        "name": "build-platform-schema-helper",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/011-build-platform-schema-helper.log",
+        "started_at": "2026-12-07T12:31:52.468084+00:00",
+        "exit": 0
+      },
+      {
+        "name": "ensure-genuine-platform-outbox-schema",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/012-ensure-genuine-platform-outbox-schema.log",
+        "started_at": "2026-12-07T12:32:00.701011+00:00",
+        "exit": 0
+      },
+      {
+        "name": "apply-all-migrations-DKH.ApiManagementService.Infrastructure.Persistence.AppDbContext",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/013-apply-all-migrations-DKH_ApiManagementService_Infrastructure_Persistence_AppDbContext.log",
+        "started_at": "2026-12-07T12:32:05.134435+00:00",
+        "exit": 0,
+        "provider": "actual isolated PostgreSQL",
+        "migrations": [
+          "20260210002332_202502100001_InitialCreate",
+          "20260215035429_RemoveDuplicateCreatedBy",
+          "20260322101420_202603220001_AddAiProvider",
+          "20260511084644_AddOlacGrants",
+          "20260603114922_AddModuleControlPlaneTables",
+          "20260604042626_AddPublicApiHardening",
+          "20260605111555_AddWebhookSubscriptions",
+          "20260621163945_AddStorefrontIdToApiKey",
+          "20260627002220_AddReportedModuleComponents"
+        ],
+        "platform_outbox_order": "before-owner-migrations"
+      },
+      {
+        "name": "postgres-owned-mounts",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/014-postgres-owned-mounts.log",
+        "started_at": "2026-12-07T12:32:14.432794+00:00",
+        "exit": 0
+      },
+      {
+        "name": "postgres-owned-volume-identities",
+        "volumes": [
+          "2873e44677285183e9beb141a42500ac4d1cad1952e7b360b72b96146352d7f5"
+        ]
+      },
+      {
+        "name": "cleanup-owned-database",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/016-cleanup-owned-database.log",
+        "started_at": "2026-12-07T12:32:14.501368+00:00",
+        "exit": 0
+      },
+      {
+        "name": "postgres-owned-container-absence",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/017-postgres-owned-container-absence.log",
+        "started_at": "2026-12-07T12:32:14.988437+00:00",
+        "exit": 0
+      },
+      {
+        "name": "postgres-owned-volume-absence",
+        "log": "/tmp/net11-p0-01a245f8/apimanagement-isolated-migration/018-postgres-owned-volume-absence.log",
+        "started_at": "2026-12-07T12:32:15.119355+00:00",
+        "exit": 0
+      }
+    ]
+  },
+  "remaining": "Canonical full qualification, independent review, MR/main CI, CI-owned contracts publication/consumers, deployed application runtime and owned cleanup.",
+  "openapi_schema": {
+    "result": "passed",
+    "source_sha": "90594c4be5edb703ac3afd53943ac0fea4c77158",
+    "additional_test": "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs",
+    "trx_sha256": "5d91ce199b42a5bca48a6b99f5bda88ff2d71ff0e656c1d30698e755c349e8f1",
+    "counters": {
+      "total": "1",
+      "executed": "1",
+      "passed": "1",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "targeted_format": "passed; apimanagement-openapi-current-202.service exit0",
+    "dependency_graph": "Published DKH.Platform.Http1.9.0 / Microsoft.AspNetCore.OpenApi10.0.15 / Microsoft.OpenApi2.13.1",
+    "acceptance": "Actual service controller assembly and configured /openapi/api-management.json: HTTP200, title/version, portal/webhook response status metadata."
+  },
+  "docker_image": {
+    "sha": "90594c4be5edb703ac3afd53943ac0fea4c77158",
+    "tag": "dkh-apimanagementservice:net11-01a245f8-90594c4",
+    "image_id": "sha256:f031cea9bce10adf1b76f3bd8ab97c668bcd49e4969f1e998d2f2be9c364fa38"
+  },
+  "docker_runtime": {
+    "sha": "90594c4be5edb703ac3afd53943ac0fea4c77158",
+    "tag": "dkh-apimanagementservice:net11-01a245f8-90594c4",
+    "image_id": "sha256:f031cea9bce10adf1b76f3bd8ab97c668bcd49e4969f1e998d2f2be9c364fa38",
+    "user_id": "1654",
+    "network": "none",
+    "read_only": true,
+    "installed_runtimes": [
+      "Microsoft.AspNetCore.App 11.0.0 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 11.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "runtime_config": {
+      "runtimeOptions": {
+        "tfm": "net11.0",
+        "frameworks": [
+          {
+            "name": "Microsoft.NETCore.App",
+            "version": "11.0.0"
+          },
+          {
+            "name": "Microsoft.AspNetCore.App",
+            "version": "11.0.0"
+          }
+        ],
+        "configProperties": {
+          "System.GC.Server": true,
+          "System.Reflection.Metadata.MetadataUpdater.IsSupported": false,
+          "System.Reflection.NullabilityInfoContext.IsSupported": true,
+          "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false
+        }
+      }
+    },
+    "credential_config_absent": true,
+    "application_started": false,
+    "scope": "Exact production source90594c4; subsequent schema test and documentation only. Network-none/read-only runtime inspection, not application health proof."
+  },
+  "http2_alignment": {
+    "package": "DKH.Platform.Http2.0.0",
+    "registry_id": 31794,
+    "registry_file_id": 62533,
+    "archive_sha256": "3358364b8547079066c571d109fc43de2228d154358c943cb5a54e0793bb3e68",
+    "repository_commit": "d9c42f7d295db3543d29b83ae371f8aa9c2b2877",
+    "release": "release-1980",
+    "publisher_job": 236260,
+    "expected_net11_graph": {
+      "DKH.Platform.Http": "2.0.0",
+      "Microsoft.AspNetCore.OpenApi": "11.0.0",
+      "Microsoft.OpenApi": "3.11.1"
+    },
+    "consumer_restore": "passed",
+    "unchanged_named_document_test": {
+      "result": "passed",
+      "tests": {
+        "total": 1,
+        "passed": 1,
+        "failed": 0,
+        "skipped": 0
+      },
+      "unit": "apimanagement-http2-focused-202.service",
+      "unit_exit": 0,
+      "trx_path": "/tmp/net11-p0-01a245f8/apimanagement-http2-results/http2-schema.trx",
+      "trx_sha256": "8d712cbbdf49a9a7d2c73050105d0545c31bd562d91b8aa47c99d16599f0a9ad",
+      "tested_source_sha256": {
+        "Directory.Packages.props": "b7f9ddc20f0dc4c06f08f2e445f26ff7f47efad8886d47d6d0e3bd5d74d1bfac",
+        "DKH.ApiManagementService.Api/DKH.ApiManagementService.Api.csproj": "8c82682656958772a7041fccb231fe3e981ad2ea19ff63a2b3ba2dc5bd0a0f3d",
+        "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs": "b4a7bce02649157f8b56255ccffbcb7845610e5f55717bef679363a7a66257dd"
+      },
+      "resolved_api_and_test_graph": {
+        "DKH.Platform.Http": "2.0.0",
+        "Microsoft.AspNetCore.OpenApi": "11.0.0",
+        "Microsoft.OpenApi": "3.11.1",
+        "Microsoft.EntityFrameworkCore": "10.0.15",
+        "Npgsql.EntityFrameworkCore.PostgreSQL": "10.0.4"
+      },
+      "fixture_unchanged": true,
+      "scope": "Strict test-project restore and Release build plus the genuine named document fixture; no full-suite/current-graph Docker/canonical qualification claim."
+    },
+    "qualification_scope": "This focused check proves the current Http2 document. Prior complete suite/Docker records below remain tied to their prior package graph; fresh full qualification is still required."
+  },
+  "shared_ci_alignment": {
+    "previous_ref": "1ed18ee80bb8cadf0c270e92b31b14c4d563379e",
+    "merged_ref": "64d8cbac7b12a77e4c184ee946b4c3b6ed388bc5",
+    "source_sha": "a35371bdc1f415bce3537225e512714cce3ab338",
+    "producer_mr": "https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/merge_requests/1003",
+    "producer_local_qualification": "PASS67 steps, including real PostgreSQL18 backup/restore and owned cleanup",
+    "producer_mr_pipeline": {
+      "id": 59068,
+      "state": "success",
+      "required_jobs_passed": 29,
+      "sdk11_native_ef_job": 236564,
+      "native_cases": [
+        "local-shadow-restored",
+        "local-version-mismatch",
+        "malformed-manifest",
+        "unavailable-local-version"
+      ]
+    },
+    "producer_main_pipeline": {
+      "id": 59072,
+      "state_at_source_preparation": "running",
+      "acceptance": "pending"
+    },
+    "consumer_ci_sha256": "de82461c079cd04ff1931fc9fdd166089d25528970984fbb29e5dfa069b2a1a2",
+    "static_checks": {
+      "all_infrastructure_includes_immutable": true,
+      "both_infrastructure_includes_same_merged_sha": true,
+      "sdk11_profile_and_ef10015_selection_unchanged": true
+    },
+    "scope": "Only immutable shared CI selection changes; local EF manifest, model checks, application behavior and packages are unchanged by this pin. Historical tested-input hashes above retain their original meaning. Full current Http2 graph qualification, current CI and runtime acceptance remain pending.",
+    "consumer_ci_lint": {
+      "result": "passed",
+      "errors": [],
+      "warnings": [],
+      "evidence": "/tmp/net11-p0-01a245f8/apimanagement-ci64d8-lint-result.json",
+      "sha256": "0cbb9fb64d2f877a95c1b2603375c019f87cc8a015d3c539295ff760a49b3e3d",
+      "scope": "GitLab CI lint of current .gitlab-ci.yml with immutable merged includes; no pipeline execution claim"
+    }
+  }
+}

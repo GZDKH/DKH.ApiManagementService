@@ -51,3 +51,8 @@ retry policy, DLQ flag и HMAC signing secret metadata. Raw signing secret
 display prefix. Delivery workers используют поля observability
 (`LastDeliveryAt`, `LastDeliverySucceeded`, `LastDeliveryStatusCode`,
 `LastDeliveryError`, `FailureCount`) для мониторинга подписчика.
+
+Приложение net11 напрямую выбирает опубликованный CI пакет `DKH.Platform.Http`
+2.0.0 с `Microsoft.AspNetCore.OpenApi` 11.0.0 и `Microsoft.OpenApi` 3.11.1.
+Прямая зависимость модели закреплена точной версией. Маршруты портала и метаданные
+ответов сохранены; генерацию проверяет тест фактического именованного документа.

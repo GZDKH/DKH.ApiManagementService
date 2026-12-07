@@ -26,7 +26,7 @@ public class ModuleCatalogGrpcService(IModuleManifestSource manifestSource, IApp
             .ToDictionaryAsync(x => x.ModuleId, x => x.State, context.CancellationToken);
 
         var response = new ListComponentsResponse();
-        var directoryIds = new HashSet<string>(StringComparer.Ordinal);
+        HashSet<string> directoryIds = [with(StringComparer.Ordinal)];
         foreach (var component in components)
         {
             directoryIds.Add(component.Id);
