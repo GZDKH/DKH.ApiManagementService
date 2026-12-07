@@ -2,6 +2,7 @@
 
 - [x] 1.1 Integrate exact .NET11 defaults, compatible contract assets and existing Platform dependencies; verify properties, Release build, format and contract pack.
 - [x] 1.2 Preserve secure/module behavior and secret-safe Docker restore; run full maintained tests and restore-helper regressions, then record focused security evidence.
+- [x] 1.3 Exercise actual named OpenAPI generation with the service configuration and controller assembly, recording any published dependency incompatibility before qualification.
 
 ## 2. Delivery acceptance
 

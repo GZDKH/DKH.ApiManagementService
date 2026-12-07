@@ -28,3 +28,7 @@ The runtime migration SHALL preserve API-key hash-only storage, validation and s
 #### Scenario: Authenticated image build
 - **WHEN** the container restores private packages using BuildKit secrets
 - **THEN** temporary authenticated configuration is removed in the same restore layer
+
+#### Scenario: Developer-facing API document
+- **WHEN** the named `/openapi/api-management.json` document is requested through Platform REST registration using the service configuration and controller assembly
+- **THEN** generation succeeds with the configured OpenAPI version, title and API version, preserving the developer portal and webhook operation paths and documented responses

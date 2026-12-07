@@ -3,7 +3,7 @@
   "delivery_owner": "01a245f8-393f-7443-a496-f172c72c3a4e",
   "stage": "implementation",
   "task_file": "tasks.md",
-  "next_action": "Publish source Draft and complete Docker/full qualification; coordinator owns independent reviews and MR/main/runtime acceptance.",
+  "next_action": "Complete canonical qualification and independent current-source reviews, then MR/main/runtime delivery. Actual configured schema and isolated Docker runtime checks passed on the published graph.",
   "tasks": {
     "1.1": {
       "state": "verified",
@@ -30,6 +30,15 @@
     "2.2": {
       "state": "pending",
       "reason": "Verification pending."
+    },
+    "1.3": {
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "docs/evidence/dotnet11-local-qualification.json"
+        }
+      ]
     }
   }
 }

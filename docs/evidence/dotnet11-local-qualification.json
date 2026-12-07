@@ -17,7 +17,8 @@
     "Directory.Packages.props": "4ac7bbb8bd058ce69ab808563d3671ed81486d830bac1e3e3cb8af9bea8730fa",
     "global.json": "bfaf40d1a86baeea39cde6300a5aaa9c55917256d4fade475ac7ffa3bd58bb58",
     "project.props": "85566eb08f040bf52cce83a355fe7c37b4c5c59eb2bc2aa901a41f26125fbd25",
-    "tests/DKH.ApiManagementService.IntegrationTests/DKH.ApiManagementService.IntegrationTests.csproj": "58b954f8cf825f65ccf02ec3d69448a20f70c93829410b8cb4a4d70550e34347"
+    "tests/DKH.ApiManagementService.IntegrationTests/DKH.ApiManagementService.IntegrationTests.csproj": "58b954f8cf825f65ccf02ec3d69448a20f70c93829410b8cb4a4d70550e34347",
+    "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs": "b4a7bce02649157f8b56255ccffbcb7845610e5f55717bef679363a7a66257dd"
   },
   "properties": {
     "api": {
@@ -284,5 +285,73 @@
       }
     ]
   },
-  "remaining": "Canonical full qualification, Docker image, independent review, MR/main CI, CI-owned contracts publication/consumers, runtime and owned cleanup."
+  "remaining": "Canonical full qualification, independent review, MR/main CI, CI-owned contracts publication/consumers, deployed application runtime and owned cleanup.",
+  "openapi_schema": {
+    "result": "passed",
+    "source_sha": "90594c4be5edb703ac3afd53943ac0fea4c77158",
+    "additional_test": "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs",
+    "trx_sha256": "5d91ce199b42a5bca48a6b99f5bda88ff2d71ff0e656c1d30698e755c349e8f1",
+    "counters": {
+      "total": "1",
+      "executed": "1",
+      "passed": "1",
+      "failed": "0",
+      "error": "0",
+      "timeout": "0",
+      "aborted": "0",
+      "inconclusive": "0",
+      "passedButRunAborted": "0",
+      "notRunnable": "0",
+      "notExecuted": "0",
+      "disconnected": "0",
+      "warning": "0",
+      "completed": "0",
+      "inProgress": "0",
+      "pending": "0"
+    },
+    "targeted_format": "passed; apimanagement-openapi-current-202.service exit0",
+    "dependency_graph": "Published DKH.Platform.Http1.9.0 / Microsoft.AspNetCore.OpenApi10.0.15 / Microsoft.OpenApi2.13.1",
+    "acceptance": "Actual service controller assembly and configured /openapi/api-management.json: HTTP200, title/version, portal/webhook response status metadata."
+  },
+  "docker_image": {
+    "sha": "90594c4be5edb703ac3afd53943ac0fea4c77158",
+    "tag": "dkh-apimanagementservice:net11-01a245f8-90594c4",
+    "image_id": "sha256:f031cea9bce10adf1b76f3bd8ab97c668bcd49e4969f1e998d2f2be9c364fa38"
+  },
+  "docker_runtime": {
+    "sha": "90594c4be5edb703ac3afd53943ac0fea4c77158",
+    "tag": "dkh-apimanagementservice:net11-01a245f8-90594c4",
+    "image_id": "sha256:f031cea9bce10adf1b76f3bd8ab97c668bcd49e4969f1e998d2f2be9c364fa38",
+    "user_id": "1654",
+    "network": "none",
+    "read_only": true,
+    "installed_runtimes": [
+      "Microsoft.AspNetCore.App 11.0.0 [/usr/share/dotnet/shared/Microsoft.AspNetCore.App]",
+      "Microsoft.NETCore.App 11.0.0 [/usr/share/dotnet/shared/Microsoft.NETCore.App]"
+    ],
+    "runtime_config": {
+      "runtimeOptions": {
+        "tfm": "net11.0",
+        "frameworks": [
+          {
+            "name": "Microsoft.NETCore.App",
+            "version": "11.0.0"
+          },
+          {
+            "name": "Microsoft.AspNetCore.App",
+            "version": "11.0.0"
+          }
+        ],
+        "configProperties": {
+          "System.GC.Server": true,
+          "System.Reflection.Metadata.MetadataUpdater.IsSupported": false,
+          "System.Reflection.NullabilityInfoContext.IsSupported": true,
+          "System.Runtime.Serialization.EnableUnsafeBinaryFormatterSerialization": false
+        }
+      }
+    },
+    "credential_config_absent": true,
+    "application_started": false,
+    "scope": "Exact production source90594c4; subsequent schema test and documentation only. Network-none/read-only runtime inspection, not application health proof."
+  }
 }

@@ -9,7 +9,8 @@
     ".docker-scripts/configure-nuget-sources.sh": "95b13dd53d12a3bfa24a233decd1abf5db63a29f",
     "DKH.ApiManagementService.Api/Dockerfile": "6c299216825fd5ddb5dd82b4199e908881be4c26",
     "DKH.ApiManagementService.Domain/Authorization/ApiManagementAccessGrantEntity.cs": "240c9515bf3cea235eb2fc2be620af65d9b7f12b",
-    "docs/evidence/dotnet11-local-qualification.json": "a4bd77362703ff0fe7cf9a2759a6645d587df051"
+    "docs/evidence/dotnet11-local-qualification.json": "b0fc0c221263033f605fdbd345be9654dfb748da",
+    "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs": "fe69805df75d10f543b13b21567f2ccfe67f175a"
   },
   "additional_reviewed_blobs": {
     "DKH.ApiManagementService.Api/Auth/ApiKeyValidator.cs": "7ea07879cd48fcfb9281f357d8143d8c534e4f22",
@@ -26,7 +27,8 @@
     ".config/dotnet-tools.json": "dd4b789f817621d10183b63b61db3908d0cc7073",
     "DKH.ApiManagementService.Api/Grpc/Services/ModuleCatalogGrpcService.cs": "9bc090164c227e06553a18233fbe963fe3ae35d4",
     "DKH.ApiManagementService.Domain/Entities/ReportedModuleComponentEntity.cs": "a05c743da17655523f9aa19d6c1b824329cebf2c",
-    "tests/DKH.ApiManagementService.IntegrationTests/DKH.ApiManagementService.IntegrationTests.csproj": "a27442f974b07aba2859b13c67d7c58b9b6aa0bb"
+    "tests/DKH.ApiManagementService.IntegrationTests/DKH.ApiManagementService.IntegrationTests.csproj": "a27442f974b07aba2859b13c67d7c58b9b6aa0bb",
+    "tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs": "fe69805df75d10f543b13b21567f2ccfe67f175a"
   },
   "checks": [
     {
@@ -43,6 +45,11 @@
       "name": "Runtime and provider compatibility",
       "result": "passed",
       "evidence": "docs/evidence/dotnet11-local-qualification.json; strict Release/format/model checks passed; net10 contracts retained; EF10 provider graph preserved; no new production secrets/configuration, no live key mutation or production database access."
+    },
+    {
+      "name": "Actual schema generation and container evidence",
+      "result": "passed",
+      "evidence": "docs/evidence/dotnet11-local-qualification.json; test requests only document metadata through the actual controller assembly without calling privileged handlers or exposing key values. Existing webhook/status annotations remain unchanged. Exact source image runs as uid1654 and has no credential config; isolated inspection does not claim live application health."
     }
   ]
 }
