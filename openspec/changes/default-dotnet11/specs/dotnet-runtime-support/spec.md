@@ -5,7 +5,7 @@ Define the supported default runtime and preserved client compatibility for API 
 ## ADDED Requirements
 
 ### Requirement: Stable default toolchain
-The service and its maintained tests SHALL build and run with exact stable SDK11.0.100, net11.0 and C#15 without prereleases or SDK roll-forward. Normal CI and containers SHALL use the matching immutable .NET11 profile.
+The service and its maintained tests SHALL build and run with exact stable SDK11.0.100, net11.0 and C#15 without prereleases or SDK roll-forward. Normal CI and container builds SHALL use the immutable .NET11 SDK profile. The application runtime image SHALL use immutable ASP.NET 11.0.1.
 
 #### Scenario: Default build
 - **WHEN** a developer or CI runs the normal build and test commands

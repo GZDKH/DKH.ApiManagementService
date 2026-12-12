@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "14bba7341127a827de7211b91ac220d844d63f1e",
+  "reviewed_blobs": {
+    "DKH.ApiManagementService.Api/DKH.ApiManagementService.Api.csproj": "3dbf6e2f3cd3961d6490c66fdbcce55f086ca35a",
+    "DKH.ApiManagementService.Api/Dockerfile": "e60c839d9f0f0cc637af62d40bf528375da77ebf",
+    "Directory.Packages.props": "90a073d124edde50d07a78ac7c785767067efdea"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "GitLab job 239102 reported NU1902 for Microsoft.AspNetCore.Grpc.JsonTranscoding 10.0.15 and NU1903 for Microsoft.Bcl.Cryptography 10.0.2 in the Linux publish graph. GHSA-r8j6-g85r-97q8 and GHSA-jhxf-6qff-p2jg identify both 10.0.16 package versions as patched. The API references both resolved packages directly with centrally managed versions."
+    },
+    {
+      "result": "passed",
+      "evidence": "MCR returned the pinned ASP.NET 11.0.1 manifest digest. Diff review confirmed the SDK, CI include, restore authentication, audit settings, and contract targets remain unchanged."
+    },
+    {
+      "result": "passed",
+      "evidence": "SDK 11.0.100 dotnet restore of the API with --runtime linux-x64 -p:PublishReadyToRun=true -p:NuGetAudit=true exited 0. The net11.0 and net11.0/linux-x64 asset graphs both resolved the two patched 10.0.16 packages."
+    }
+  ]
+}
