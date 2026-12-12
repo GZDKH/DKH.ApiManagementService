@@ -1,12 +1,12 @@
 include:
   - project: 'gzdkh/infra/DKH.Infrastructure'
-    ref: '64d8cbac7b12a77e4c184ee946b4c3b6ed388bc5'
+    ref: '48fdc96ca66df39190acdf24760dce5d333e0b1e'
     file: '/ci-cd/gitlab/openspec-validation.gitlab-ci.yml'
   - project: 'gzdkh/infra/DKH.Infrastructure'
     ref: '64d8cbac7b12a77e4c184ee946b4c3b6ed388bc5'
     file: '/ci-cd/gitlab/dotnet-service.gitlab-ci.yml'
   - project: 'gzdkh/agents/DKH.AgentRules'
-    ref: 'f8712ed984432770aa45bc4dd52b4721eeea9f19'
+    ref: '1a3a817cee7d89089319a36ed7c9fde636863d50'
     file: '/ci/openspec-evidence.gitlab-ci.yml'
 
 .dotnet-build:
