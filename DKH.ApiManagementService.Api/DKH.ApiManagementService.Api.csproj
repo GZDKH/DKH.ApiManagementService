@@ -48,6 +48,9 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <!-- Override vulnerable transitive versions reported by GHSA-r8j6-g85r-97q8 and GHSA-jhxf-6qff-p2jg. -->
+    <PackageReference Include="Microsoft.AspNetCore.Grpc.JsonTranscoding"/>
+    <PackageReference Include="Microsoft.Bcl.Cryptography"/>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
