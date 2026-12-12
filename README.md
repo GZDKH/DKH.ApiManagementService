@@ -4,8 +4,8 @@ API Management service for the DKH ecosystem. Manages API keys, permissions, usa
 
 ## Documentation
 
-- [Architecture Docs (EN)](https://github.com/GZDKH/DKH.Architecture/blob/main/en/services/backend/api-management-index.md)
-- [Architecture Docs (RU)](https://github.com/GZDKH/DKH.Architecture/blob/main/ru/services/backend/api-management-index.md)
+- [Architecture Docs (EN)](https://gitlab.xnata.com/gzdkh/libraries/DKH.Architecture/-/blob/main/en/services/backend/api-management-service-index.md)
+- [Architecture Docs (RU)](https://gitlab.xnata.com/gzdkh/libraries/DKH.Architecture/-/blob/main/ru/services/backend/api-management-service-index.md)
 - [Local Docs](./docs/README.md)
 
 ## Toolchain
