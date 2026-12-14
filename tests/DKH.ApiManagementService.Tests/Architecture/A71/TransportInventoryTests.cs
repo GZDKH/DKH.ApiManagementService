@@ -104,7 +104,7 @@ public sealed class TransportInventoryTests
         };
         string[] arguments =
         [
-            "msbuild", project, "-nologo", "-t:ResolveReferences", "-p:BuildProjectReferences=false",
+            "msbuild", project, "-nologo", "-nodeReuse:false", "-t:ResolveReferences", "-p:BuildProjectReferences=false",
             "-p:Configuration=" + configuration,
             "-getItem:Compile,ReferencePath",
             "-getProperty:AssemblyName,IntermediateOutputPath,DefineConstants,LangVersion",
@@ -114,22 +114,22 @@ public sealed class TransportInventoryTests
             options.ArgumentList.Add(argument);
         }
 
-        using var process = Process.Start(options) ?? throw new InvalidOperationException("Unable to query ApiManagement API MSBuild inputs.");
-        var stdout = process.StandardOutput.ReadToEndAsync();
-        var stderr = process.StandardError.ReadToEndAsync();
         using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(1));
+        using var process = Process.Start(options) ?? throw new InvalidOperationException("Unable to query ApiManagement API MSBuild inputs.");
+        var stdout = process.StandardOutput.ReadToEndAsync(timeout.Token);
+        var stderr = process.StandardError.ReadToEndAsync(timeout.Token);
         try
         {
-            await process.WaitForExitAsync(timeout.Token);
+            await Task.WhenAll(process.WaitForExitAsync(timeout.Token), stdout, stderr).WaitAsync(timeout.Token);
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException error) when (timeout.IsCancellationRequested)
         {
             if (!process.HasExited)
             {
                 process.Kill(entireProcessTree: true);
             }
 
-            throw;
+            throw new TimeoutException("ApiManagement API MSBuild failed to exit and close its output within one minute.", error);
         }
 
         var result = await stdout;
