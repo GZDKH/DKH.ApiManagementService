@@ -4,6 +4,8 @@ using DKH.ApiManagementService.Application.Abstractions;
 using DKH.ApiManagementService.Contracts.ApiManagement.Api.ModuleCatalog.v1;
 using DKH.ApiManagementService.Contracts.ApiManagement.Api.ModuleEntitlement.v1;
 using DKH.ApiManagementService.Contracts.ApiManagement.Api.ModuleState.v1;
+using DKH.ApiManagementService.Domain.Entities;
+using DKH.ApiManagementService.Domain.Enums;
 using DKH.ApiManagementService.Infrastructure.Modularity;
 using DKH.ApiManagementService.Infrastructure.Persistence;
 using DKH.Platform.Authorization;
@@ -288,5 +290,173 @@ public class ModuleControlPlaneGrpcServiceTests : PlatformIntegrationTest
 
         var exception = await act.Should().ThrowAsync<RpcException>();
         exception.Which.StatusCode.Should().Be(StatusCode.PermissionDenied);
+    }
+
+    [Fact]
+    public async Task DependencyGraph_ResolvesDependenciesBeforeConsumersAsync()
+    {
+        var directory = Directory.CreateTempSubdirectory("dkh-graph-");
+        try
+        {
+            var consumer = directory.CreateSubdirectory("consumer");
+            var provider = directory.CreateSubdirectory("provider");
+            await File.WriteAllTextAsync(Path.Combine(consumer.FullName, "module.json"),
+                """{"id":"dkh.consumer","kind":"service","name":{"en":"Consumer"},"version":"1.0.0","requires":[{"capabilityId":"sample.capability"}]}""");
+            await File.WriteAllTextAsync(Path.Combine(provider.FullName, "module.json"),
+                """{"id":"dkh.provider","kind":"service","name":{"en":"Provider"},"version":"1.0.0","provides":[{"id":"sample.capability"}]}""");
+            await using var factory = CreateFactory(manifestsDirectory: directory.FullName, caller: Caller.Anonymous);
+            var client = this.CreateGrpcClient<CatalogClient, GrpcTestExceptionPolicy>(factory);
+
+            var graph = await client.GetDependencyGraphAsync(new GetDependencyGraphRequest());
+
+            graph.OrderedComponentIds.Should().Equal("dkh.provider", "dkh.consumer");
+            graph.Problems.Should().BeEmpty();
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task ListEditions_ReturnsManifestPayloadInSourceOrderAsync()
+    {
+        var directory = Directory.CreateTempSubdirectory("dkh-editions-");
+        try
+        {
+            foreach (var id in new[] { "second", "first" })
+            {
+                var edition = directory.CreateSubdirectory(id);
+                await File.WriteAllTextAsync(Path.Combine(edition.FullName, "edition.json"),
+                    $$"""{"id":"{{id}}","name":{"en":"Edition {{id}}"},"components":["dkh.second","dkh.first"],"requiresEntitlement":"edition.{{id}}"}""");
+            }
+
+            await using var factory = CreateFactory(manifestsDirectory: directory.FullName, caller: Caller.Anonymous);
+            var client = this.CreateGrpcClient<CatalogClient, GrpcTestExceptionPolicy>(factory);
+            var manifests = await factory.Services.GetRequiredService<IModuleManifestSource>().GetEditionsAsync();
+            var response = await client.ListEditionsAsync(new ListEditionsRequest());
+
+            response.Editions.Select(item => item.Id).Should().Equal(manifests.Select(item => item.Id));
+            response.Editions.Select(item => item.Id).Should().BeEquivalentTo("first", "second");
+            foreach (var edition in response.Editions)
+            {
+                edition.Name.Values["en"].Should().Be($"Edition {edition.Id}");
+                edition.ComponentIds.Should().Equal("dkh.second", "dkh.first");
+                edition.RequiresEntitlement.Should().Be($"edition.{edition.Id}");
+            }
+        }
+        finally
+        {
+            directory.Delete(recursive: true);
+        }
+    }
+
+    [Fact]
+    public async Task DisableModule_MissingAndReplayPreserveLifecycleAsync()
+    {
+        await using var factory = CreateFactory();
+        var client = this.CreateGrpcClient<StateClient, GrpcTestExceptionPolicy>(factory);
+        var request = new DisableModuleRequest { ModuleId = "dkh.sample" };
+        var missing = async () => await client.DisableModuleAsync(request);
+        var error = await missing.Should().ThrowAsync<RpcException>();
+        error.Which.StatusCode.Should().Be(StatusCode.NotFound);
+        error.Which.Status.Detail.Should().Be("Module 'dkh.sample' is not installed.");
+
+        await client.InstallModuleAsync(new InstallModuleRequest { ModuleId = request.ModuleId, Version = "1.0.0" });
+        await client.EnableModuleAsync(new EnableModuleRequest { ModuleId = request.ModuleId });
+        var first = await client.DisableModuleAsync(request);
+        var replay = await client.DisableModuleAsync(request);
+        first.State.Should().Be(ProtoModule.ModuleState.Disabled);
+        replay.Should().Be(first);
+        (await client.GetModuleStateAsync(new GetModuleStateRequest { ModuleId = request.ModuleId })).Should().Be(first);
+        await using var scope = factory.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        (await db.ModuleStates.CountAsync()).Should().Be(1);
+    }
+
+    [Fact]
+    public async Task InstallModule_RepeatUpdatesVersionWithoutDuplicateAsync()
+    {
+        await using var factory = CreateFactory();
+        var client = this.CreateGrpcClient<StateClient, GrpcTestExceptionPolicy>(factory);
+        var request = new InstallModuleRequest { ModuleId = "dkh.sample", Version = "1.0.0" };
+        await client.InstallModuleAsync(request);
+        request.Version = "2.0.0";
+        var updated = await client.InstallModuleAsync(request);
+        var replay = await client.InstallModuleAsync(request);
+        updated.State.Should().Be(ProtoModule.ModuleState.Installed);
+        updated.Version.Should().Be("2.0.0");
+        replay.Should().Be(updated);
+        await using var scope = factory.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        (await db.ModuleStates.CountAsync()).Should().Be(1);
+    }
+
+    [Fact]
+    public async Task ReportComponent_AnonymousCreateUpdateAndReplayUpsertOneRowAsync()
+    {
+        await using var factory = CreateFactory(caller: Caller.Anonymous);
+        var state = this.CreateGrpcClient<StateClient, GrpcTestExceptionPolicy>(factory);
+        var catalog = this.CreateGrpcClient<CatalogClient, GrpcTestExceptionPolicy>(factory);
+        var component = new ProtoModule.ModuleComponentModel
+        {
+            Id = "dkh.plugin",
+            Kind = ProtoModule.ModuleKind.Plugin,
+            Version = "1.0.0",
+            State = ProtoModule.ModuleState.Enabled,
+            Category = "Payments",
+            Name = new ProtoModule.LocalizedText { Values = { ["en"] = "Plugin" } },
+        };
+        var request = new ReportComponentRequest { Component = component };
+        (await state.ReportComponentAsync(request)).Should().Be(component);
+        component.Version = "2.0.0";
+        component.Name.Values["en"] = "Updated plugin";
+        component.Provides.Add(new ProtoModule.ModuleCapability { Id = "sample.capability", Version = "2.0.0" });
+        (await state.ReportComponentAsync(request)).Should().Be(component);
+        (await state.ReportComponentAsync(request)).Should().Be(component);
+
+        var result = (await catalog.ListComponentsAsync(new ListComponentsRequest())).Components.Should().ContainSingle(item => item.Id == component.Id).Subject;
+        result.Id.Should().Be(component.Id);
+        result.Kind.Should().Be(component.Kind);
+        result.Version.Should().Be(component.Version);
+        result.Name.Should().Be(component.Name);
+        result.Provides.Should().Equal(component.Provides);
+        result.State.Should().Be(component.State);
+        await using var scope = factory.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+        (await db.ReportedModuleComponents.CountAsync()).Should().Be(1);
+    }
+
+    [Fact]
+    public async Task ListEntitlements_ReturnsAllOrOnlyExactScopeAsync()
+    {
+        await using var factory = CreateFactory();
+        await using (var scope = factory.Services.CreateAsyncScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            db.ModuleEntitlements.AddRange(
+                ModuleEntitlementEntity.Create(ModuleEntitlementScopeKind.Deployment, null, "global"),
+                ModuleEntitlementEntity.Create(ModuleEntitlementScopeKind.Tenant, "alpha", "tenant-alpha", false),
+                ModuleEntitlementEntity.Create(ModuleEntitlementScopeKind.Tenant, "beta", "tenant-beta"),
+                ModuleEntitlementEntity.Create(ModuleEntitlementScopeKind.Storefront, "alpha", "storefront-alpha"));
+            await db.SaveChangesAsync();
+        }
+
+        var client = this.CreateGrpcClient<EntitlementClient, GrpcTestExceptionPolicy>(factory);
+        var all = await client.ListEntitlementsAsync(new ListEntitlementsRequest());
+        all.Entitlements.Select(item => item.ModuleId).Should().BeEquivalentTo("global", "tenant-alpha", "tenant-beta", "storefront-alpha");
+        var tenant = await client.ListEntitlementsAsync(new ListEntitlementsRequest
+        {
+            Scope = new ProtoModule.ModuleScope { Kind = ProtoModule.ModuleScopeKind.Tenant, Value = "alpha" },
+        });
+        var selected = tenant.Entitlements.Should().ContainSingle().Subject;
+        selected.ModuleId.Should().Be("tenant-alpha");
+        selected.Granted.Should().BeFalse();
+        selected.Scope.Value.Should().Be("alpha");
+        var deployment = await client.ListEntitlementsAsync(new ListEntitlementsRequest
+        {
+            Scope = new ProtoModule.ModuleScope { Kind = ProtoModule.ModuleScopeKind.Deployment },
+        });
+        deployment.Entitlements.Should().ContainSingle().Which.ModuleId.Should().Be("global");
     }
 }
