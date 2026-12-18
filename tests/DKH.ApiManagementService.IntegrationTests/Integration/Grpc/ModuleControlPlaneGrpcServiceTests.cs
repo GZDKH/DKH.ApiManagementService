@@ -301,8 +301,10 @@ public class ModuleControlPlaneGrpcServiceTests : PlatformIntegrationTest
             var consumer = directory.CreateSubdirectory("consumer");
             var provider = directory.CreateSubdirectory("provider");
             await File.WriteAllTextAsync(Path.Combine(consumer.FullName, "module.json"),
+                /*lang=json,strict*/
                 """{"id":"dkh.consumer","kind":"service","name":{"en":"Consumer"},"version":"1.0.0","requires":[{"capabilityId":"sample.capability"}]}""");
             await File.WriteAllTextAsync(Path.Combine(provider.FullName, "module.json"),
+                /*lang=json,strict*/
                 """{"id":"dkh.provider","kind":"service","name":{"en":"Provider"},"version":"1.0.0","provides":[{"id":"sample.capability"}]}""");
             await using var factory = CreateFactory(manifestsDirectory: directory.FullName, caller: Caller.Anonymous);
             var client = this.CreateGrpcClient<CatalogClient, GrpcTestExceptionPolicy>(factory);
