@@ -1,4 +1,5 @@
 using System.Reflection;
+using DKH.ApiManagementService.Application.Features.Modularity;
 using FluentValidation;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -13,5 +14,6 @@ public static class ConfigureServices
         var assembly = Assembly.GetExecutingAssembly();
 
         services.AddValidatorsFromAssembly(assembly);
+        services.AddScoped<ModuleOperations>();
     }
 }

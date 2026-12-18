@@ -11,7 +11,7 @@ namespace DKH.ApiManagementService.Tests.Architecture.A71;
 
 internal static class ApiManagementTransportInventory
 {
-    internal static (string Kind, string Route, IMethodSymbol Method)[] Discover(CSharpCompilation compilation)
+    internal static (string Kind, string Route, IMethodSymbol Method)[] Discover(CSharpCompilation compilation, Func<string, string>? fullAssemblyPath = null)
     {
         const string controllerBase = "Microsoft.AspNetCore.Mvc.ControllerBase";
         const string httpMethodAttribute = "Microsoft.AspNetCore.Mvc.Routing.HttpMethodAttribute";
@@ -63,7 +63,7 @@ internal static class ApiManagementTransportInventory
             var serviceAssembly = compilation.References.OfType<PortableExecutableReference>().Single(reference =>
                 SymbolEqualityComparer.Default.Equals(compilation.GetAssemblyOrModuleSymbol(reference), generatedService.ContainingAssembly)).FilePath
                 ?? throw new InvalidOperationException("Missing compiler assembly path for " + TypeName(type));
-            var serviceName = ServiceName(serviceAssembly, generatedService.ContainingNamespace.ToDisplayString(), generatedService.Name);
+            var serviceName = ServiceName(fullAssemblyPath?.Invoke(serviceAssembly) ?? serviceAssembly, generatedService.ContainingNamespace.ToDisplayString(), generatedService.Name);
             var expected = generatedBase.GetMembers().OfType<IMethodSymbol>().Where(IsRpc).ToArray();
             var actual = type.GetMembers().OfType<IMethodSymbol>().Where(m => m.IsOverride && IsRpc(m)).ToArray();
             Require(expected.Length != 0 && expected.ToHashSet(SymbolEqualityComparer.Default).SetEquals(actual.Select(m => m.OverriddenMethod)),

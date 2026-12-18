@@ -1,4 +1,5 @@
 using DKH.ApiManagementService.Api.Grpc.Services;
+using DKH.ApiManagementService.Application;
 using DKH.ApiManagementService.Application.Abstractions;
 using DKH.ApiManagementService.Contracts.ApiManagement.Api.ModuleCatalog.v1;
 using DKH.ApiManagementService.Contracts.ApiManagement.Api.ModuleEntitlement.v1;
@@ -64,6 +65,7 @@ public class ModuleControlPlaneGrpcServiceTests : PlatformIntegrationTest
                 typeof(ModuleEntitlementGrpcService))
             .WithPlatformConfiguration(services =>
             {
+                services.AddApplication(new ConfigurationBuilder().Build());
                 services.AddSingleton(new Dictionary<Type, object>());
 
                 services.RemoveAll<DbContextOptions<AppDbContext>>();
