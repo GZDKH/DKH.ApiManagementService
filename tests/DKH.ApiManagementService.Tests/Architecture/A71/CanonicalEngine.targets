@@ -1,0 +1,31 @@
+<Project>
+  <Target Name="AdmitA71CanonicalEngine" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <A71EngineDirectory>$(MSBuildThisFileDirectory)Engine/</A71EngineDirectory>
+      <A71GeneratedDirectory>$(IntermediateOutputPath)a71-engine/</A71GeneratedDirectory>
+    </PropertyGroup>
+    <!-- AgentRules protected !1821 (published protected main).
+         Commerce 71f41fc6; owner readbacks #313 and #173. -->
+    <VerifyFileHash File="$(A71EngineDirectory)engine-binding.json" Algorithm="SHA256"
+                    Hash="c04f226f82182b98e1249f39de2dd15376ae41b897cfbddc236554fbb61f3392" />
+    <ItemGroup>
+      <_A71EngineMember Include="ProductionBoundaryKernel.cs">
+        <Sha256>6bda2f78b584653bdbd00b0ea26804e6027d58dc5ab48a3a380bae35fffb3942</Sha256>
+      </_A71EngineMember>
+      <_A71EngineMember Include="SemanticCompilationFixture.cs">
+        <Sha256>1e9e2be14a9663715adb7f6240503917f78a7d3042da31b528b1cfc0ee87eb3a</Sha256>
+      </_A71EngineMember>
+      <_A71EngineMember Include="CompilerCommonPackageInputAdmission.cs">
+        <Sha256>88b87f672768c5f9bc3c84e1a73cc740b7245ca263f9173a2431fd9396bfacd4</Sha256>
+      </_A71EngineMember>
+    </ItemGroup>
+    <MakeDir Directories="$(A71GeneratedDirectory)" />
+    <Copy SourceFiles="@(_A71EngineMember->'$(A71EngineDirectory)%(Identity).txt')"
+          DestinationFiles="@(_A71EngineMember->'$(A71GeneratedDirectory)%(Identity)')" />
+    <VerifyFileHash File="$(A71GeneratedDirectory)%(_A71EngineMember.Identity)" Algorithm="SHA256"
+                    Hash="%(_A71EngineMember.Sha256)" />
+    <ItemGroup>
+      <Compile Include="@(_A71EngineMember->'$(A71GeneratedDirectory)%(Identity)')" />
+    </ItemGroup>
+  </Target>
+</Project>

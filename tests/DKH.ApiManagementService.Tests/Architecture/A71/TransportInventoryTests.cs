@@ -8,7 +8,7 @@ using Microsoft.CodeAnalysis.Operations;
 
 namespace DKH.ApiManagementService.Tests.Architecture.A71;
 
-public sealed class TransportInventoryTests
+public sealed partial class TransportInventoryTests
 {
     private const string ApiName = "DKH.ApiManagementService.Api";
     private static readonly (string Kind, string Route)[] ExpectedRoutes =

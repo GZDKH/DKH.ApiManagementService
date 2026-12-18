@@ -32,4 +32,5 @@
   <ItemGroup>
     <Using Include="Xunit"/>
   </ItemGroup>
+  <Import Project="Architecture/A71/CanonicalEngine.targets"/>
 </Project>
