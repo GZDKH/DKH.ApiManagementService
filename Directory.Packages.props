@@ -38,14 +38,14 @@
     <PackageVersion Include="DKH.Platform.Modularity" Version="1.5.1" />
     <PackageVersion Include="DKH.Platform.Modularity.Abstractions" Version="1.6.0" />
     <PackageVersion Include="DKH.Platform.Authorization.ResourceAccess.Abstractions" Version="0.7.0" />
-    <PackageVersion Include="DKH.Platform.Authorization.ResourceAccess.Contracts" Version="0.5.0" />
+    <PackageVersion Include="DKH.Platform.Authorization.ResourceAccess.Contracts" Version="0.5.1" />
     <PackageVersion Include="DKH.Platform.Authorization.ResourceAccess.Domain" Version="0.4.0" />
     <PackageVersion Include="DKH.Platform.Authorization.ResourceAccess.EntityFrameworkCore" Version="0.4.0" />
     <PackageVersion Include="DKH.Platform.Authorization.ResourceAccess.Grpc" Version="1.4.0" />
     <PackageVersion Include="DKH.Platform.Core" Version="1.11.0" />
-    <PackageVersion Include="DKH.Platform.Grpc" Version="1.6.1" />
+    <PackageVersion Include="DKH.Platform.Grpc" Version="1.6.2" />
     <PackageVersion Include="DKH.Platform.Identity" Version="1.11.0" />
-    <PackageVersion Include="DKH.Platform.Grpc.Common" Version="1.5.0" />
+    <PackageVersion Include="DKH.Platform.Grpc.Common" Version="1.5.1" />
     <PackageVersion Include="DKH.Platform.Domain" Version="1.16.0" />
     <PackageVersion Include="DKH.Platform.Application" Version="1.4.0" />
     <PackageVersion Include="DKH.Platform.Logging" Version="1.5.0" />
