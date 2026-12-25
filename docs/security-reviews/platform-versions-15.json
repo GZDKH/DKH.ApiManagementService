@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "b1a2f59651dc6a7014f5e77abb8cd7b7802026ad",
+  "reviewed_blobs": {
+    "Directory.Packages.props": "dec239de26c125008aaf6e89f1c128a94c8ffc6a",
+    "tests/DKH.ApiManagementService.Tests/Architecture/A71/Engine/CompilerCommonPackageInputAdmission.cs.txt": "ee0487d81277558b8e9cc8da10494eb219571de9",
+    "tests/DKH.ApiManagementService.Tests/Architecture/A71/Engine/engine-binding.json": "6979bb4e57182b8bccf1cab030d9e08fdf76788c"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "Compared the package file with the Platform bot revision 0ea80b98441353baa557a41987f4a90353f8325b. The Platform versions match. Verified the staged package graph and compiled the affected consumer. No changes to runtime authentication code, access policy or credentials."
+    },
+    {
+      "result": "passed",
+      "evidence": "Verified the three test-only compiler sources and manifest byte for byte against AgentRules !1841. Checked the staged changes for credential and private key literals. Reviewed digest updates against the protected source. The existing architecture and negative checks remain mandatory."
+    }
+  ]
+}
