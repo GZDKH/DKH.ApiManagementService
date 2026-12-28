@@ -3,7 +3,7 @@
   "delivery_owner": "itprodavets",
   "stage": "draft",
   "task_file": "tasks.md",
-  "next_action": "Adopt the accepted compiler bundle from AgentRules 344 and repeat full local qualification.",
+  "next_action": "Obtain the two independent reviews and coordinator clearance before promoting the exact Draft for mandatory CI.",
   "tasks": {
     "1.1": {
       "state": "verified",
@@ -15,8 +15,13 @@
       ]
     },
     "1.2": {
-      "state": "pending",
-      "reason": "Four A7.1 tests require the accepted immutable AgentRules 344 bundle."
+      "state": "verified",
+      "evidence": [
+        {
+          "kind": "test",
+          "path": "openspec/changes/retire-api-management-net10/verification.md"
+        }
+      ]
     },
     "1.3": {
       "state": "pending",

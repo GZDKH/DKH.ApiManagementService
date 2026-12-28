@@ -10,16 +10,22 @@ Each isolated consumer snapshot changed only the central SDK pin. Release soluti
 
 | Consumer | Tested main |
 | --- | --- |
-| gateways/DKH.AdminGateway | `6827ba6ab157ab8eb1d564d31c6502c95c983234` |
+| gateways/DKH.AdminGateway | `dbd202bc1f3163dab92aaf383dedc442064c0601` |
 | services/DKH.AssistantService | `5a9f4d0d5c98e04f3a3e3c224dfcf5b90f0d9b71` |
-| services/DKH.EngagementService | `9ccbbac77a3b6e9bd0e58d179ed1708662d17ef0` |
-| gateways/DKH.McpGateway | `70fa57f55bd6bd156f35648a2d9727cffb50e0f6` |
+| services/DKH.EngagementService | `1ad4b2852c60a8db40eb580c6211d8ea567d0fc1` |
+| gateways/DKH.McpGateway | `3d14d5f1d60adbd06733dad9e8eb6de922c4ba77` |
 | services/DKH.PaymentService | `522bc0f1819ae386ec64e0165c27057575325a71` |
-| gateways/DKH.StorefrontGateway | `461049714ec2f486307867a823e5001be5ea2766` |
-| services/DKH.SubscriptionService | `80f026f458fdb34444b06a5555d4da3a5a44a5ef` |
+| gateways/DKH.StorefrontGateway | `bb9091210bf07199ce0c88e66d09942df82ad488` |
+| services/DKH.SubscriptionService | `80a5032f8ebf2c39c79e76f2459b87b15b90b377` |
 
 ## Service verification
 
 GitLab CI lint, audited restore, formatting, Release and EF CLI 11.0.0 model checks passed. The ARM64 BuildKit rehearsal produced image `0b694e7661bc`, UID 1654 and runtimes 11.0.1. The image uses the reviewed net11.0 assembly with the local 1.0.0 identity. Docker no longer copies the deleted compatibility file. The restore helpers, temporary secret mounts, key handling and scope checks did not change. The integration tests and key, scope and authorization regression checks passed.
 
-Full qualification is blocked. All 28 integration tests passed, 39 other tests passed and four A7.1 TransportInventoryTests rejected the single target. [Reproduction and dependencies](https://gitlab.xnata.com/gzdkh/services/DKH.ApiManagementService/-/issues/19#note_174653) identify the old dual-target constraint and the test-only Platform assets. Keep the existing frozen checks until the accepted [AgentRules publication](https://gitlab.xnata.com/gzdkh/agents/DKH.AgentRules/-/issues/344) is available. The actual protected package, receiving builds and live service remain unverified.
+## Compiler and local checks
+
+The [four earlier failures](https://gitlab.xnata.com/gzdkh/services/DKH.ApiManagementService/-/issues/19#note_174653) reproduced the old compiler restriction. The [accepted v2 bundle](https://gitlab.xnata.com/gzdkh/agents/DKH.AgentRules/-/issues/344#note_175426) passed offline byte admission against manifest SHA256 `f3a11bd67209ec4ecbc91d18a7f41a228e80b5a4e821685334bd233f50883c2d`. All three members match the corresponding Commerce sources at `2eb669b15878e7513aeeb37fe015c3602b32711c` byte for byte. The kernel is unchanged. Only the test project imports the bundle.
+
+With this profile, SDK 11.0.101 restored the solution and Release built with zero warnings and errors. All 43 unit and architecture tests and 28 integration tests passed without skips, including the TransportInventoryTests controls. Formatting, EF CLI 11.0.0 model verification and CI lint passed. Runtime and package inputs were unchanged by the bundle update.
+
+The API restore selected no DKH runtime DLL from lib/net10.0. The test projects still select those assets for DKH.Platform.IntegrationTesting and DKH.Platform.Grpc.IntegrationTesting 1.0.2 and transitive DKH.Platform.MultiTenancy 1.1.0, tracked under [Infrastructure #221](https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/issues/221). Verify those replacements separately. The protected package, receiving builds against that publication, deployment and live service remain unverified.

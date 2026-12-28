@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "af28454467c5169ea55c776ab30969b44b4f596c",
+  "reviewed_blobs": {
+    "tests/DKH.ApiManagementService.Tests/Architecture/A71/Engine/CompilerCommonPackageInputAdmission.cs.txt": "0ea3b8466d94e33680a5819c3bf0a46191bc0a9a",
+    "tests/DKH.ApiManagementService.Tests/Architecture/A71/Engine/SemanticCompilationFixture.cs.txt": "e3a940c284f19f005f5193862d3b19c380e561e3",
+    "tests/DKH.ApiManagementService.Tests/Architecture/A71/Engine/engine-binding.json": "ec5f5c771ec91e4d4e9df60aafa12ea1cfc3ce05"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "AgentRules #344 note 175426, manifest SHA256 f3a11bd67209ec4ecbc91d18a7f41a228e80b5a4e821685334bd233f50883c2d. Matched every member to Commerce 2eb669b15878e7513aeeb37fe015c3602b32711c. PaymentService strings scope compiler project paths and the authoritative_main_pipeline_url records producer provenance. No payment operations, credentials or access rules changed."
+    },
+    {
+      "result": "passed",
+      "evidence": "Only tests/DKH.ApiManagementService.Tests/DKH.ApiManagementService.Tests.csproj imports Architecture/A71/CanonicalEngine.targets. Its hash checks remain active. No production C# or protobuf files changed. Release passed 43 unit and architecture tests plus 28 integration tests, including ApiKeyValidatorTests, StorefrontScopedApiKeyTests, IssueTemporaryScopeTokenCommandHandlerTests and TransportInventoryTests."
+    }
+  ]
+}

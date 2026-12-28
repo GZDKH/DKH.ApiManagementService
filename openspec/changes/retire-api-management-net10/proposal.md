@@ -17,4 +17,4 @@ At af284544, project.props and Directory.Build.targets retain the dual target fo
 
 ## Impact
 
-The Admin, Mcp and Storefront gateways and Assistant, Engagement, Payment and Subscription services use 1.10.0. Their owners adopt the published package under #221. Preserve the 17 owner schemas, generated RPCs, key validation, permissions, scope restrictions, database, historical releases and release controls. Shared compiler fixtures are outside this service change.
+The Admin, Mcp and Storefront gateways and Assistant, Engagement, Payment and Subscription services use 1.10.0. Their owners adopt the published package under #221. Preserve the 17 owner schemas, generated RPCs, key validation, permissions, scope restrictions, database, historical releases and release controls. Consume the immutable A7.1 compiler published by [AgentRules #344](https://gitlab.xnata.com/gzdkh/agents/DKH.AgentRules/-/issues/344#note_175426) in the test project. Keep the shared implementation and production controls unchanged.
