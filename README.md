@@ -10,11 +10,12 @@ API Management service for the DKH ecosystem. Manages API keys, permissions, usa
 
 ## Toolchain
 
-Use exact stable SDK **11.0.101**; application and tests target **net11.0 / C# 15**.
-SDK roll-forward and prereleases are disabled. Public contracts retain net10.0/C#14
-assets alongside net11.0/C#15 for existing consumers. Platform owns the compatible
-EF Core10.0.15/Npgsql10.0.4 provider graph; restore the exact EF tool with
-`dotnet tool restore`. Normal CI and Docker use pinned .NET11 images.
+All projects, including Contracts 2.0.0, use SDK **11.0.101**, .NET 11 and C# 15.
+Upgrade clients to .NET 11 before installing this major. The protobuf API is unchanged.
+The publisher reads 2.0.0 from version.json. The local project reference remains
+at 1.0.0 for the A7.1 compiler checks. Inspect the deployed assembly target separately.
+Use `dotnet tool restore` for EF CLI 11.0.0. The provider stack remains EF Core
+10.0.16 and Npgsql 10.0.4. CI and Docker use pinned .NET 11 images.
 
 ## Quick Start
 

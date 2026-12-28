@@ -29,7 +29,6 @@ RUN if [ "$(uname -m)" = "aarch64" ] || [ "$(uname -m)" = "arm64" ]; then \
 WORKDIR /src
 COPY ["Directory.Packages.props", "."]
 COPY ["Directory.Build.props", "."]
-COPY ["Directory.Build.targets", "."]
 COPY ["global.json", "."]
 COPY ["nuget.config", "."]
 COPY ["project.props", "."]
