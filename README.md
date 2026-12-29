@@ -36,3 +36,10 @@ dotnet test
 - gRPC: `5012`
 - Developer portal: `/scalar`, `/swagger`, `/openapi/api-management.json`
 - Database: `dkh_api_management` (PostgreSQL)
+
+## Merge request checks
+
+The shared [.NET profile](https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/blob/abacf1f7a8d01c7c4408607cf565bfe9bb75784a/docs/en/infrastructure/dotnet-test-impact.md) checks changed C# files on narrow MRs.
+The native job verifies the same pipeline's Release output before testing.
+An unusable handoff falls back to compilation. Shared build inputs retain
+full coverage. Confirm actual execution in the integration report.
