@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "d82359cfa16486d8d970d5000eea28baff8da3b2",
+  "reviewed_blobs": {
+    ".gitlab-ci.yml": "cea18d85fdc3af6de6727baa893847cb104ede2e"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "CI Lint accepted the DKH.ApiManagementService configuration with the pin abacf1f7a8d01c7c4408607cf565bfe9bb75784a. Both jobs retain the shared selector. Use verified Release output from the build job. If verification fails, compile locally in the native job. No credentials or delivery rules changed."
+    },
+    {
+      "result": "passed",
+      "evidence": "Git replay on d82359cfa16486d8d970d5000eea28baff8da3b2 selected one integration class for tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs. Local Release execution passed 1 native tests with no skipped outcomes."
+    },
+    {
+      "result": "passed",
+      "evidence": "Format replay for an isolated tests/DKH.ApiManagementService.IntegrationTests/Integration/OpenApi/ApiManagementOpenApiTests.cs edit returned only that path."
+    }
+  ]
+}
