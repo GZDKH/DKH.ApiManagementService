@@ -1,7 +1,7 @@
 using DKH.ApiManagementService.Application.Abstractions;
 using DKH.ApiManagementService.Application.Features.AiProviders.Mappers;
 using DKH.ApiManagementService.Contracts.ApiManagement.Models.AiProvider.v1;
-using Grpc.Core;
+using DKH.Platform.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,8 +15,8 @@ public sealed class RestoreAiProviderCommandHandler(IAppDbContext dbContext)
         var entity = await dbContext.AiProviders
                          .IgnoreQueryFilters()
                          .FirstOrDefaultAsync(x => x.Id == request.Id && x.IsDeleted, cancellationToken)
-                     ?? throw new RpcException(new Status(StatusCode.NotFound,
-                         $"Soft-deleted AI provider {request.Id} not found"));
+                     ?? throw PlatformNotFoundException.WithMessage(
+                         $"Soft-deleted AI provider {request.Id} not found");
 
         entity.Restore();
 

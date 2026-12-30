@@ -1,6 +1,6 @@
 using DKH.ApiManagementService.Application.Abstractions;
 using DKH.ApiManagementService.Application.Features.ApiKeys.Mappers;
-using Grpc.Core;
+using DKH.Platform.Exceptions;
 using MediatR;
 
 namespace DKH.ApiManagementService.Application.Features.ApiKeys.Commands.RegenerateApiKey;
@@ -12,7 +12,7 @@ public sealed class RegenerateApiKeyCommandHandler(
     public async Task<RegenerateApiKeyResult> Handle(RegenerateApiKeyCommand request, CancellationToken cancellationToken)
     {
         var entity = await repository.GetByIdAsync(request.Id, cancellationToken)
-            ?? throw new RpcException(new Status(StatusCode.NotFound, $"API key {request.Id} not found"));
+            ?? throw PlatformNotFoundException.WithMessage($"API key {request.Id} not found");
 
         var (rawKey, keyHash, keyPrefix) = keyGenerator.Generate(entity.Scope);
         entity.Regenerate(keyHash, keyPrefix);

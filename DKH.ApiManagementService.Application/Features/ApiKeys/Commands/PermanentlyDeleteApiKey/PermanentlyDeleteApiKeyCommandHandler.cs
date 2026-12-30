@@ -1,5 +1,5 @@
 using DKH.ApiManagementService.Application.Abstractions;
-using Grpc.Core;
+using DKH.Platform.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,8 +16,8 @@ public sealed class PermanentlyDeleteApiKeyCommandHandler(IAppDbContext dbContex
 
         if (!exists)
         {
-            throw new RpcException(new Status(StatusCode.NotFound,
-                $"Soft-deleted API key {request.Id} not found"));
+            throw PlatformNotFoundException.WithMessage(
+                $"Soft-deleted API key {request.Id} not found");
         }
 
         // Delete usage records first (child records)

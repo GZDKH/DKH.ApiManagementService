@@ -42,14 +42,20 @@ public sealed class ListAiProvidersQueryHandler(
         }
 
         var totalCount = await query.CountAsync(cancellationToken);
+        var skip = (long)(page - 1) * pageSize;
+        if (totalCount == 0 || skip >= totalCount)
+        {
+            return new ListAiProvidersResult([], totalCount);
+        }
 
         var items = await query
             .OrderBy(x => x.Name)
-            .Skip((page - 1) * pageSize)
+            .ThenBy(x => x.Id)
+            .Skip((int)skip)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
 
-        var protos = items.Select(e => e.ToProto()).ToList();
+        var protos = items.Select(static e => e.ToProto()).ToList();
 
         return new ListAiProvidersResult(protos, totalCount);
     }

@@ -1,7 +1,7 @@
 using DKH.ApiManagementService.Application.Abstractions;
 using DKH.ApiManagementService.Application.Features.AiProviders.Mappers;
 using DKH.ApiManagementService.Contracts.ApiManagement.Models.AiProvider.v1;
-using Grpc.Core;
+using DKH.Platform.Exceptions;
 using MediatR;
 
 namespace DKH.ApiManagementService.Application.Features.AiProviders.Commands.UpdateAiProvider;
@@ -12,8 +12,8 @@ public sealed class UpdateAiProviderCommandHandler(
     public async Task<AiProviderModel> Handle(UpdateAiProviderCommand request, CancellationToken cancellationToken)
     {
         var entity = await repository.GetByIdAsync(request.Id, cancellationToken)
-            ?? throw new RpcException(new Status(StatusCode.NotFound,
-                $"AI provider with id '{request.Id}' not found."));
+            ?? throw PlatformNotFoundException.WithMessage(
+                $"AI provider with id '{request.Id}' not found.");
 
         entity.Update(
             request.Name,
