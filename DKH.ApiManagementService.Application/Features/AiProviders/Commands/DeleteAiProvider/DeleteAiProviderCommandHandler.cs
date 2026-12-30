@@ -1,5 +1,5 @@
 using DKH.ApiManagementService.Application.Abstractions;
-using Grpc.Core;
+using DKH.Platform.Exceptions;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 
@@ -12,8 +12,8 @@ public sealed class DeleteAiProviderCommandHandler(
     {
         var entity = await dbContext.AiProviders
                          .FirstOrDefaultAsync(x => x.Id == request.Id, cancellationToken)
-                     ?? throw new RpcException(new Status(StatusCode.NotFound,
-                         $"AI provider with id '{request.Id}' not found."));
+                     ?? throw PlatformNotFoundException.WithMessage(
+                         $"AI provider with id '{request.Id}' not found.");
 
         entity.MarkAsDeleted();
         await dbContext.SaveChangesAsync(cancellationToken);

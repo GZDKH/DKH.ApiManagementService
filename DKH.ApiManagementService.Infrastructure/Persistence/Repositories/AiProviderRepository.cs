@@ -39,10 +39,17 @@ public class AiProviderRepository(AppDbContext dbContext) : IAiProviderRepositor
         }
 
         var totalCount = await query.CountAsync(cancellationToken);
+        var normalizedPage = Math.Max(1, page);
+        var skip = (long)(normalizedPage - 1) * pageSize;
+        if (totalCount == 0 || pageSize <= 0 || skip >= totalCount)
+        {
+            return ([], totalCount);
+        }
 
         var items = await query
             .OrderBy(x => x.Name)
-            .Skip((page - 1) * pageSize)
+            .ThenBy(x => x.Id)
+            .Skip((int)skip)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
 
@@ -55,6 +62,7 @@ public class AiProviderRepository(AppDbContext dbContext) : IAiProviderRepositor
             .AsNoTracking()
             .Where(x => x.ProviderType == providerType)
             .OrderBy(x => x.Name)
+            .ThenBy(x => x.Id)
             .ToListAsync(cancellationToken);
     }
 

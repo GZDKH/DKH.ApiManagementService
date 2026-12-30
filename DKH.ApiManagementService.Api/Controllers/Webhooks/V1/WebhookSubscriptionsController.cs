@@ -200,26 +200,3 @@ public sealed class WebhookSubscriptionsController(IMediator mediator) : Control
         return Guid.TryParse(value, out var id) ? id : null;
     }
 }
-
-public sealed record ListWebhookSubscriptionsResponse(
-    IReadOnlyList<WebhookSubscriptionDto> Subscriptions,
-    int TotalCount);
-
-public sealed record CreateWebhookSubscriptionRequest(
-    string Name,
-    string CallbackUrl,
-    IReadOnlyList<string> Events,
-    string SigningSecret,
-    int RetryMaxAttempts = 5,
-    int RetryBackoffSeconds = 30,
-    bool DlqEnabled = true);
-
-public sealed record UpdateWebhookSubscriptionRequest(
-    string Name,
-    string CallbackUrl,
-    IReadOnlyList<string> Events,
-    int RetryMaxAttempts = 5,
-    int RetryBackoffSeconds = 30,
-    bool DlqEnabled = true);
-
-public sealed record RotateWebhookSubscriptionSecretRequest(string SigningSecret);

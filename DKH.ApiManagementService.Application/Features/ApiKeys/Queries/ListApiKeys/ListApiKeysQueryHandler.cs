@@ -58,14 +58,22 @@ public sealed class ListApiKeysQueryHandler(IAppDbContext dbContext, IPlatformCu
         }
 
         var totalCount = await query.CountAsync(cancellationToken);
+        var page = Math.Max(1, request.Page);
+        var pageSize = request.PageSize;
+        var skip = (long)(page - 1) * pageSize;
+        if (totalCount == 0 || pageSize <= 0 || skip >= totalCount)
+        {
+            return new ListApiKeysResult([], totalCount);
+        }
 
         var entities = await query
             .OrderByDescending(x => x.CreationTime)
-            .Skip((request.Page - 1) * request.PageSize)
-            .Take(request.PageSize)
+            .ThenByDescending(x => x.Id)
+            .Skip((int)skip)
+            .Take(pageSize)
             .ToListAsync(cancellationToken);
 
-        var apiKeys = entities.Select(e => e.ToProto()).ToList();
+        var apiKeys = entities.Select(static e => e.ToProto()).ToList();
 
         return new ListApiKeysResult(apiKeys, totalCount);
     }

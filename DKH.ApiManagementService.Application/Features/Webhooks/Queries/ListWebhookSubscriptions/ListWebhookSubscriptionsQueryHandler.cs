@@ -19,9 +19,16 @@ public sealed class ListWebhookSubscriptionsQueryHandler(IAppDbContext dbContext
             .ForOwner(request.ApiKeyId, request.CustomerId);
 
         var totalCount = await query.CountAsync(cancellationToken);
+        var skip = (long)(page - 1) * pageSize;
+        if (totalCount == 0 || skip >= totalCount)
+        {
+            return new ListWebhookSubscriptionsResult([], totalCount);
+        }
+
         var subscriptions = await query
             .OrderByDescending(x => x.CreationTime)
-            .Skip((page - 1) * pageSize)
+            .ThenByDescending(x => x.Id)
+            .Skip((int)skip)
             .Take(pageSize)
             .Select(x => x.ToDto())
             .ToListAsync(cancellationToken);

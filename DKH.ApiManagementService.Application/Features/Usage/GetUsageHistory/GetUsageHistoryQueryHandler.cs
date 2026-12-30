@@ -19,14 +19,22 @@ public sealed class GetUsageHistoryQueryHandler(IAppDbContext dbContext) : IRequ
                 && x.Timestamp <= request.To);
 
         var totalCount = await query.CountAsync(cancellationToken);
+        var page = Math.Max(1, request.Page);
+        var pageSize = request.PageSize;
+        var skip = (long)(page - 1) * pageSize;
+        if (totalCount == 0 || pageSize <= 0 || skip >= totalCount)
+        {
+            return new GetUsageHistoryResult([], totalCount);
+        }
 
         var entities = await query
             .OrderByDescending(x => x.Timestamp)
-            .Skip((request.Page - 1) * request.PageSize)
-            .Take(request.PageSize)
+            .ThenByDescending(x => x.Id)
+            .Skip((int)skip)
+            .Take(pageSize)
             .ToListAsync(cancellationToken);
 
-        var records = entities.Select(e => new ApiKeyUsageModel
+        var records = entities.Select(static e => new ApiKeyUsageModel
         {
             Id = GuidValue.FromGuid(e.Id),
             ApiKeyId = GuidValue.FromGuid(e.ApiKeyId),
