@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "6c48315872ebe8975d8dbcb2cf6c9087cf10b97b",
+  "reviewed_blobs": {
+    ".gitlab-ci.yml": "8992c4adade1793922e03b34c8486e60679ad456"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "GitLab lint retained the mandatory native gate and dual-runner preflight. The compact profile keeps the unit suite with the build to preserve A71 production paths. Only Docker tags changed across AgentRules pins."
+    },
+    {
+      "result": "passed",
+      "evidence": "Compared main to the existing release. Only the evidence and archive tags changed. Verified scripts and images. CI-only omits four release jobs and retains validation."
+    }
+  ]
+}
