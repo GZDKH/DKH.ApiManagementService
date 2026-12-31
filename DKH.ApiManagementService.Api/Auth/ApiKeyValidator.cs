@@ -56,7 +56,7 @@ public sealed class ApiKeyValidator(
 
         var keyHash = ApiKeyHash.FromRawKey(apiKey).Value;
 
-        using var scope = scopeFactory.CreateScope();
+        await using var scope = scopeFactory.CreateAsyncScope();
         var repository = scope.ServiceProvider.GetRequiredService<IApiKeyRepository>();
 
         var entity = await repository.GetByKeyHashAsync(keyHash, cancellationToken).ConfigureAwait(false);
@@ -79,23 +79,28 @@ public sealed class ApiKeyValidator(
         entity.RecordUsage();
         await repository.UpdateAsync(entity, cancellationToken).ConfigureAwait(false);
 
-        var claims = new List<Claim>
-        {
+        var entityId = entity.Id.ToString();
+        List<Claim> claims =
+        [
+            with(capacity: 7 + (entity.CustomerId.HasValue ? 1 : 0) + entity.Permissions.Count),
             new(ClaimTypes.Name, entity.Name),
-            new(ClaimTypes.NameIdentifier, entity.Id.ToString()),
-            new(ApiKeyIdClaimType, entity.Id.ToString()),
+            new(ClaimTypes.NameIdentifier, entityId),
+            new(ApiKeyIdClaimType, entityId),
             new(ApiKeyScopeClaimType, entity.Scope.ToString()),
             new(ApiKeyEnvironmentClaimType, entity.Environment.ToString()),
             new(ApiKeyRateLimitTierClaimType, entity.RateLimitTier.ToString()),
             new(ApiKeyRateLimitRequestsPerMinuteClaimType, entity.RateLimitRequestsPerMinute.ToString(CultureInfo.InvariantCulture)),
-        };
+        ];
 
         if (entity.CustomerId.HasValue)
         {
             claims.Add(new Claim(CustomerIdClaimType, entity.CustomerId.Value.ToString()));
         }
 
-        claims.AddRange(entity.Permissions.Select(permission => new Claim(PermissionClaimType, permission)));
+        foreach (var permission in entity.Permissions)
+        {
+            claims.Add(new Claim(PermissionClaimType, permission));
+        }
 
         return new PlatformApiKeyValidationResult(
             IsValid: true,

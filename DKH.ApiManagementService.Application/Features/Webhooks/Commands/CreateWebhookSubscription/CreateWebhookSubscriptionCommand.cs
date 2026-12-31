@@ -12,5 +12,3 @@ public sealed record CreateWebhookSubscriptionCommand(
     bool DlqEnabled,
     Guid? ApiKeyId,
     Guid? CustomerId) : IRequest<CreateWebhookSubscriptionResult>;
-
-public sealed record CreateWebhookSubscriptionResult(WebhookSubscriptionDto Subscription);

@@ -1,4 +1,3 @@
-using DKH.ApiManagementService.Contracts.ApiManagement.Models.ApiKey.v1;
 using DKH.Platform.Domain.Enums;
 using MediatR;
 using DomainEnvironment = DKH.ApiManagementService.Domain.Enums.ApiKeyEnvironment;
@@ -18,5 +17,3 @@ public sealed record ListApiKeysQuery(
     DomainRateLimitTier? RateLimitTierFilter = null,
     Guid? StorefrontIdFilter = null,
     PlatformSoftDeleteFilter SoftDeleteFilter = PlatformSoftDeleteFilter.ActiveOnly) : IRequest<ListApiKeysResult>;
-
-public sealed record ListApiKeysResult(IReadOnlyList<ApiKeyModel> ApiKeys, int TotalCount);

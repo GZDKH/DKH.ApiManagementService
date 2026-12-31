@@ -52,12 +52,3 @@ public sealed class DeveloperPortalController(IOptions<PlatformOpenApiOptions> o
         return prefix.StartsWith('/') ? prefix : "/" + prefix;
     }
 }
-
-public sealed record DeveloperPortalDocumentsResponse(IReadOnlyCollection<DeveloperPortalDocumentDto> Documents);
-
-public sealed record DeveloperPortalDocumentDto(
-    string Name,
-    string Title,
-    string OpenApiUrl,
-    string ScalarUrl,
-    string SwaggerUrl);

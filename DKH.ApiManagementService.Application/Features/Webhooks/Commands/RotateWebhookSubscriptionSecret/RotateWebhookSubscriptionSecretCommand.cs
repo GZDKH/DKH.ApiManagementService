@@ -7,5 +7,3 @@ public sealed record RotateWebhookSubscriptionSecretCommand(
     string SigningSecret,
     Guid? ApiKeyId,
     Guid? CustomerId) : IRequest<RotateWebhookSubscriptionSecretResult>;
-
-public sealed record RotateWebhookSubscriptionSecretResult(WebhookSubscriptionDto Subscription);

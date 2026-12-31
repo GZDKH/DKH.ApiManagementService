@@ -125,9 +125,3 @@ public sealed class ReportedModuleComponentEntity : FullAuditedEntityWithKey<Gui
             ? throw new ArgumentException($"{name} must be provided", name)
             : value;
 }
-
-/// <summary>A capability this component provides.</summary>
-public sealed record ReportedCapability(string Id, string Version);
-
-/// <summary>A capability this component depends on, with an optional version range.</summary>
-public sealed record ReportedDependency(string CapabilityId, string VersionRange);

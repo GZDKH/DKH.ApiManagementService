@@ -1,0 +1,3 @@
+namespace DKH.ApiManagementService.Application.Features.Webhooks.Commands.CreateWebhookSubscription;
+
+public sealed record CreateWebhookSubscriptionResult(WebhookSubscriptionDto Subscription);

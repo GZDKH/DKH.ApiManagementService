@@ -6,15 +6,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DKH.ApiManagementService.Application.Features.Modularity;
 
-public sealed record ModuleCatalogSnapshot(
-    IReadOnlyList<(PlatformModuleManifest Manifest, ModuleLifecycleState? State)> Components,
-    IReadOnlyList<ReportedModuleComponentEntity> ReportedComponents);
-
-public sealed record ReportedComponentInput(string Id, string Kind, Dictionary<string, string> Name,
-    string Version, Dictionary<string, string>? Description, string? Category,
-    List<ReportedCapability> Provides, List<ReportedDependency> Requires,
-    string? RequiresEntitlement, ModuleLifecycleState State);
-
 public sealed class ModuleOperations(IAppDbContext dbContext, IModuleManifestSource manifestSource)
 {
     public async Task<ModuleCatalogSnapshot> ListComponentsAsync(CancellationToken cancellationToken)
