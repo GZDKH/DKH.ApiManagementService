@@ -9,5 +9,3 @@ public sealed record IssueTemporaryScopeTokenCommand(
     IReadOnlyList<string> Permissions,
     TimeSpan Ttl,
     string? Reason = null) : IRequest<IssueTemporaryScopeTokenResult>;
-
-public sealed record IssueTemporaryScopeTokenResult(string RawToken, DateTimeOffset ExpiresAt);

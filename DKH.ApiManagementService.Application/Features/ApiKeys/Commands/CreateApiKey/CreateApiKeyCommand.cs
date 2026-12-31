@@ -1,4 +1,3 @@
-using DKH.ApiManagementService.Contracts.ApiManagement.Models.ApiKey.v1;
 using MediatR;
 using DomainEnvironment = DKH.ApiManagementService.Domain.Enums.ApiKeyEnvironment;
 using DomainRateLimitTier = DKH.ApiManagementService.Domain.Enums.ApiKeyRateLimitTier;
@@ -16,5 +15,3 @@ public sealed record CreateApiKeyCommand(
     Guid? StorefrontId = null,
     DomainEnvironment Environment = DomainEnvironment.Production,
     DomainRateLimitTier RateLimitTier = DomainRateLimitTier.Standard) : IRequest<CreateApiKeyResult>;
-
-public sealed record CreateApiKeyResult(ApiKeyModel ApiKey, string RawKey);

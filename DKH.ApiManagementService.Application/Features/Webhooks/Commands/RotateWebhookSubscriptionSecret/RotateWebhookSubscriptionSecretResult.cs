@@ -1,0 +1,3 @@
+namespace DKH.ApiManagementService.Application.Features.Webhooks.Commands.RotateWebhookSubscriptionSecret;
+
+public sealed record RotateWebhookSubscriptionSecretResult(WebhookSubscriptionDto Subscription);

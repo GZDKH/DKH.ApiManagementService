@@ -6,5 +6,3 @@ public sealed record GetWebhookSubscriptionQuery(
     Guid Id,
     Guid? ApiKeyId,
     Guid? CustomerId) : IRequest<GetWebhookSubscriptionResult>;
-
-public sealed record GetWebhookSubscriptionResult(WebhookSubscriptionDto? Subscription);
