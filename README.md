@@ -39,7 +39,11 @@ dotnet test
 
 ## Merge request checks
 
-The shared [.NET profile](https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/blob/abacf1f7a8d01c7c4408607cf565bfe9bb75784a/docs/en/infrastructure/dotnet-test-impact.md) checks changed C# files on narrow MRs.
+The shared [.NET profile](https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/blob/e5fe09d7f1211500a9903a5dd9f3fb2b78c02dd4/docs/en/infrastructure/dotnet-test-impact.md) checks changed C# files on narrow MRs.
+Formatting runs alongside the build. Unit and native tests consume the same verified build independently.
+On main, a verified change to the CI entrypoint with only approved evidence
+skips package and image publication, deployment and smoke checks. Mixed
+changes retain the regular release pipeline.
 The native job verifies the same pipeline's Release output before testing.
 An unusable handoff falls back to compilation. Shared build inputs retain
 full coverage. Confirm actual execution in the integration report.
