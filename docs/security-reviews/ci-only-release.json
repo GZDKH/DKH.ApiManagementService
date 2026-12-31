@@ -5,16 +5,16 @@
   "capability_unavailable": true,
   "base_sha": "6c48315872ebe8975d8dbcb2cf6c9087cf10b97b",
   "reviewed_blobs": {
-    ".gitlab-ci.yml": "6b3cad033ef001f6b91ba0df4570e64ef74bf9f7"
+    ".gitlab-ci.yml": "8992c4adade1793922e03b34c8486e60679ad456"
   },
   "checks": [
     {
       "result": "passed",
-      "evidence": "GitLab lint of the shared parallel profile verified build output reuse and the mandatory integration gate with dual-runner preflight."
+      "evidence": "GitLab lint retained the mandatory native gate and dual-runner preflight. The compact profile keeps the unit suite with the build to preserve A71 production paths. Only Docker tags changed across AgentRules pins."
     },
     {
       "result": "passed",
-      "evidence": "Compared normal main to the previous expansion. The narrow guard omits all four release jobs and keeps validation. No change to secrets or release scripts."
+      "evidence": "Compared main to the existing release. Only the evidence and archive tags changed. Verified scripts and images. CI-only omits four release jobs and retains validation."
     }
   ]
 }

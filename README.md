@@ -40,7 +40,8 @@ dotnet test
 ## Merge request checks
 
 The shared [.NET profile](https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/blob/e5fe09d7f1211500a9903a5dd9f3fb2b78c02dd4/docs/en/infrastructure/dotnet-test-impact.md) checks changed C# files on narrow MRs.
-Formatting runs alongside the build. Unit and native tests consume the same verified build independently.
+Configuration runs alongside the build. Formatting and unit tests stay in the build workspace because A71 reads the original application assemblies.
+OpenSpec evidence and archive checks use the shared Docker runner pool.
 On main, a verified change to the CI entrypoint with only approved evidence
 skips package and image publication, deployment and smoke checks. Mixed
 changes retain the regular release pipeline.

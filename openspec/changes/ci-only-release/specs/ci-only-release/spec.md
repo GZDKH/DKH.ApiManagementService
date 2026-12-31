@@ -15,3 +15,11 @@ CI-only main pushes.
 #### Scenario: Structural MR
 - **WHEN** an MR changes shared build inputs
 - **THEN** retain full unit tests, integration tests, formatting and the eligible runner checks
+
+#### Scenario: Shared OpenSpec jobs
+- **WHEN** the evidence or archive job is eligible in an MR or default-branch push
+- **THEN** request the shared Docker pool with the original command, image and failure policy
+
+#### Scenario: Original production assembly paths
+- **WHEN** the A71 architecture checks run
+- **THEN** they can inspect the original application assemblies in the build workspace

@@ -12,11 +12,11 @@ include:
     file: '/ci-cd/gitlab/dotnet/ci-only.yml'
   - project: 'gzdkh/infra/DKH.Infrastructure'
     ref: *ci_profile
-    file: '/ci-cd/gitlab/dotnet/early-native-single.yml'
+    file: '/ci-cd/gitlab/dotnet/compact-native.yml'
     rules:
       - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
   - project: 'gzdkh/agents/DKH.AgentRules'
-    ref: '1a3a817cee7d89089319a36ed7c9fde636863d50'
+    ref: '908a896176514fc70c1b7933bda47e52aca31e0d'
     file: '/ci/openspec-evidence.gitlab-ci.yml'
 
 .dotnet-build:
