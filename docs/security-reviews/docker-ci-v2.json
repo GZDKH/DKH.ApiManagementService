@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "method": "focused-review",
+  "result": "passed",
+  "capability_unavailable": true,
+  "base_sha": "fb9e4f6c4aa6a0e5dd547a1afe2a03faff7124e8",
+  "reviewed_blobs": {
+    "DKH.ApiManagementService.Api/Dockerfile": "336619da410abc5f161a7d9a2d70496f2b8c9025",
+    ".gitlab-ci.yml": "7384f27a3beda1f120139e06964b38aae707d229",
+    ".docker-scripts/configure-github-nuget.sh": "deleted",
+    ".docker-scripts/configure-gitlab-nuget.sh": "deleted",
+    ".docker-scripts/configure-npm-registry.sh": "deleted",
+    ".docker-scripts/configure-nuget-auth.sh": "deleted",
+    ".docker-scripts/configure-nuget-restore.sh": "deleted",
+    ".docker-scripts/configure-nuget-sources.sh": "deleted"
+  },
+  "checks": [
+    {
+      "result": "passed",
+      "evidence": "Compared all six removed script Git blobs to Infrastructure ffca73b6 scripts/docker. Both restores keep the same BuildKit secret mounts. The new helper stage is digest-pinned. The first runtime stage, exposed port, user and entrypoint are unchanged."
+    },
+    {
+      "result": "passed",
+      "evidence": "GitLab CI Lint retained the six regular main jobs and their admission and failure policy. The verification-only overlay renders three checks and no publication or deploy. The MR profile retains the build workspace for A71 and requires the Release artifact for integration."
+    },
+    {
+      "result": "passed",
+      "evidence": "Compared the two eligible OpenSpec job scripts to SearchService afc8e2e0 and the previous CI expansion. Only the tags change, with python:3.15-slim and node:22-alpine and no services."
+    },
+    {
+      "result": "passed",
+      "evidence": "Built linux-x64 Release publish and compared BuildKit OCI payloads. All 152 file paths, modes and hashes match across the split. Compressed layer sizes were 19650983 bytes combined or 17166024 bytes of dependencies and 2480456 application bytes."
+    }
+  ]
+}
