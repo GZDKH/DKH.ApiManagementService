@@ -3,7 +3,7 @@ Changes to the DKH.ApiManagementService CI entrypoint previously scheduled a new
 release even when the application and package inputs were unchanged.
 
 ## What Changes
-Use the shared compact profile on merge requests and validate narrow CI-only
+Use the shared v2 profile on merge requests and validate narrow CI-only
 main pushes without repeating publication and deployment.
 
 ## Capabilities
@@ -11,10 +11,10 @@ main pushes without repeating publication and deployment.
 - `ci-only-release` governs main push eligibility and MR scheduling.
 
 ## Impact
-CI and its documentation only. No changes to application code, images,
-package contents, credentials or deployment settings.
+CI, Docker layer layout and supporting documentation change. Application code,
+package contents, credentials and deployment settings remain unchanged.
 
-## Discovery
+## Initial discovery
 Decision: integrate. At 6c48315872ebe8975d8dbcb2cf6c9087cf10b97b the existing
 `.gitlab-ci.yml:7` uses the shared dotnet-service-reuse template.
 Reuse `ci-cd/gitlab/dotnet/compact-native.yml` and `ci-only.yml`
@@ -24,3 +24,11 @@ Only gzdkh/services/DKH.ApiManagementService#23 changes here. The shared work is
 gzdkh/infra/DKH.Infrastructure#250. Branch `perf/23-impact-01a2adf1`,
 repository-relative worktree `.worktrees/perf-23-impact-01a2adf1`.
 Non-goals include application, API, packaging and rollout changes.
+
+## Follow-up integration
+
+At fb9e4f6c the API Dockerfile copies the entire publish output at once.
+For gzdkh/services/DKH.ApiManagementService#25, integrate the service v2
+profile and split helper from DKH.Infrastructure@ffca73b6. Keep the original
+runtime contents and the CI-only exclusion. Fast OpenSpec routing changes
+only the tags for eligible checks.

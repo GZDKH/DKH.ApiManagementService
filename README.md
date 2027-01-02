@@ -17,6 +17,13 @@ at 1.0.0 for the A7.1 compiler checks. Inspect the deployed assembly target sepa
 Use `dotnet tool restore` for EF CLI 11.0.0. The provider stack remains EF Core
 10.0.16 and Npgsql 10.0.4. CI and Docker use pinned .NET 11 images.
 
+## Docker packaging
+
+The CI v2 service profile uses the digest-pinned Infrastructure package helpers.
+Local builds need registry read access to that image. Visual Studio Fast Mode
+still starts from the first stage, `base`. The final stage copies published
+dependencies before application files to reuse unchanged library layers.
+
 ## Quick Start
 
 ```bash
@@ -41,7 +48,7 @@ dotnet test
 
 The shared [.NET profile](https://gitlab.xnata.com/gzdkh/infra/DKH.Infrastructure/-/blob/e5fe09d7f1211500a9903a5dd9f3fb2b78c02dd4/docs/en/infrastructure/dotnet-test-impact.md) checks changed C# files on narrow MRs.
 Configuration runs alongside the build. Formatting and unit tests stay in the build workspace because A71 reads the original application assemblies.
-OpenSpec evidence and archive checks use the shared Docker runner pool.
+OpenSpec evidence and archive checks use the fast runner on merge requests and default-branch pushes.
 On main, a verified change to the CI entrypoint with only approved evidence
 skips package and image publication, deployment and smoke checks. Mixed
 changes retain the regular release pipeline.
